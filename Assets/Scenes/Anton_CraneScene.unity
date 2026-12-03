@@ -1424,7 +1424,7 @@ GameObject:
   - component: {fileID: 831529371}
   - component: {fileID: 831529370}
   m_Layer: 0
-  m_Name: Cylinder (1)
+  m_Name: CraneExtender
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14125,7 +14125,7 @@ GameObject:
   - component: {fileID: 1415680110}
   - component: {fileID: 1415680115}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Magnet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14336,7 +14336,7 @@ GameObject:
   - component: {fileID: 1447492254}
   - component: {fileID: 1447492259}
   m_Layer: 0
-  m_Name: Cylinder
+  m_Name: CraneRotator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
