@@ -1170,7 +1170,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 472752976}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a88924ebb6bc8934fb40a337a0cbfc2e, type: 3}
   m_Name: 
@@ -1914,6 +1914,7 @@ GameObject:
   - component: {fileID: 913261497}
   - component: {fileID: 913261496}
   - component: {fileID: 913261495}
+  - component: {fileID: 913261499}
   m_Layer: 0
   m_Name: Crane
   m_TagString: Untagged
@@ -2017,6 +2018,79 @@ Transform:
   - {fileID: 1415680109}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -8.116, z: 0}
+--- !u!114 &913261499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 913261494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc6cc79f4c67e22459f224424b89024c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CraneController
+  craneRotator: {fileID: 1447492254}
+  craneExtender: {fileID: 831529371}
+  magnet: {fileID: 1415680111}
+  turnSpeed: 45
+  maxTurnAngle: 45
+  tiltSpeed: 25
+  maxRaiseAngle: 40
+  maxLowerAngle: 30
+  invertTilt: 0
+  isControlled: 1
+  craneMove:
+    m_Name: CraneMove
+    m_Type: 0
+    m_ExpectedControlType: Vector2
+    m_Id: c1f9bb5f-8ef9-4fa8-81a9-925b00e96184
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 2DVector
+      m_Id: cd9c05bf-e959-4a49-bdf4-28e89d1c2df8
+      m_Path: 2DVector(mode=1)
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: CraneMove
+      m_Flags: 4
+    - m_Name: Up
+      m_Id: 5c3a83ba-3098-4b84-a6a2-e4dd896b7163
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: CraneMove
+      m_Flags: 8
+    - m_Name: Down
+      m_Id: 62469a3e-1f81-4cba-83cd-7d930e85d038
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: CraneMove
+      m_Flags: 8
+    - m_Name: Left
+      m_Id: 7c358689-1953-4436-9818-f639184af8f1
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: CraneMove
+      m_Flags: 8
+    - m_Name: Right
+      m_Id: ddb222ed-a616-4438-8a58-4124ab603ead
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: CraneMove
+      m_Flags: 8
+    m_Flags: 0
+    m_Priority: 0
+  ignoredColliders: []
 --- !u!1 &1052484388
 GameObject:
   m_ObjectHideFlags: 0
