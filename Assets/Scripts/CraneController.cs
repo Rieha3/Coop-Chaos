@@ -3,10 +3,12 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Keyboard-controlled crane. Goes on the Crane root object.
-/// A/D turns the whole arm left/right, W/S raises/lowers the magnet end of the extender.
+/// A/D turns the whole arm left/right, W/S raises/lowers the magnet end of the extender, Space toggles the magnet.
 /// The rotator and extender are moved kinematically; the magnet stays dynamic and hangs from its own HingeJoint.
 /// All angles are relative to the pose the crane has when the scene starts, and to the Crane root,
 /// so the root can be mounted on something that moves.
+/// The arm stops when it would move into a solid collider: one without a Rigidbody, or with a kinematic one.
+/// Objects with a non-kinematic Rigidbody are pushed instead.
 /// </summary>
 public class CraneController : MonoBehaviour
 {
@@ -15,6 +17,7 @@ public class CraneController : MonoBehaviour
     [SerializeField] private Rigidbody craneRotator;
     [Tooltip("Needs a HingeJoint. Its anchor is the elbow, which stays attached to the rotator.")]
     [SerializeField] private Rigidbody craneExtender;
+    [Tooltip("Needs a Magnet component for Space to work.")]
     [SerializeField] private Rigidbody magnet;
 
     [Header("Turning (A/D)")]
@@ -33,17 +36,26 @@ public class CraneController : MonoBehaviour
     [Tooltip("Swaps W and S.")]
     [SerializeField] private bool invertTilt = false;
 
+    [Header("Blocking")]
+    [Tooltip("Layers whose solid colliders stop the arm. The crane's own colliders are always skipped.")]
+    [SerializeField] private LayerMask blockingLayers = ~0;
+    [Tooltip("How deep, in units, the arm may sink into a solid collider before it counts as blocked.")]
+    [SerializeField, Min(0f)] private float blockTolerance = 0.01f;
+
     [Header("Input")]
     [SerializeField] private bool isControlled = true;
     [Tooltip("X = turn, Y = raise/lower. Filled with WASD if left empty.")]
     [SerializeField] private InputAction craneMove = new InputAction("CraneMove", InputActionType.Value, expectedControlType: "Vector2");
-
-    [Header("Collisions")]
-    [Tooltip("Colliders the crane should pass through, e.g. the robot it is mounted on.")]
-    [SerializeField] private Collider[] ignoredColliders;
+    [Tooltip("Turns the magnet on/off. Filled with Space if left empty.")]
+    [SerializeField] private InputAction toggleMagnet = new InputAction("ToggleMagnet", InputActionType.Button);
 
     private float turnAngle;
     private float raiseAngle;
+    private Magnet magnetComponent;
+
+    private Collider[] rotatorColliders;
+    private Collider[] extenderColliders;
+    private readonly Collider[] overlapBuffer = new Collider[32];
 
     // Starting pose, in the Crane root's local space
     private Vector3 basePivot;
@@ -78,20 +90,29 @@ public class CraneController : MonoBehaviour
             return;
         }
 
+        if (!magnet.TryGetComponent(out magnetComponent))
+            Debug.LogWarning("CraneController: the Magnet object has no Magnet component, so Space does nothing.", this);
+
         craneRotator.isKinematic = true;
         craneExtender.isKinematic = true;
 
+        rotatorColliders = craneRotator.GetComponentsInChildren<Collider>();
+        extenderColliders = craneExtender.GetComponentsInChildren<Collider>();
+
         StoreStartingPose(baseHinge, elbowHinge);
-        IgnoreCollisions();
     }
 
     private void OnEnable()
     {
         craneMove.Enable();
+        toggleMagnet.Enable();
+        toggleMagnet.performed += OnToggleMagnet;
     }
 
     private void OnDisable()
     {
+        toggleMagnet.performed -= OnToggleMagnet;
+        toggleMagnet.Disable();
         craneMove.Disable();
     }
 
@@ -100,8 +121,30 @@ public class CraneController : MonoBehaviour
         Vector2 input = isControlled ? craneMove.ReadValue<Vector2>() : Vector2.zero;
         float raiseInput = invertTilt ? -input.y : input.y;
 
-        turnAngle = Mathf.Clamp(turnAngle + input.x * turnSpeed * Time.fixedDeltaTime, -maxTurnAngle, maxTurnAngle);
-        raiseAngle = Mathf.Clamp(raiseAngle + raiseInput * tiltSpeed * Time.fixedDeltaTime, -maxLowerAngle, maxRaiseAngle);
+        float newTurn = Mathf.Clamp(turnAngle + input.x * turnSpeed * Time.fixedDeltaTime, -maxTurnAngle, maxTurnAngle);
+        float newRaise = Mathf.Clamp(raiseAngle + raiseInput * tiltSpeed * Time.fixedDeltaTime, -maxLowerAngle, maxRaiseAngle);
+
+        bool turning = !Mathf.Approximately(newTurn, turnAngle);
+        bool raising = !Mathf.Approximately(newRaise, raiseAngle);
+        if (turning || raising)
+        {
+            float currentDepth = GetPenetration(turnAngle, raiseAngle);
+
+            // Try the full move first, then each axis alone, so the arm can slide along a wall
+            if (IsFree(newTurn, newRaise, currentDepth))
+            {
+                turnAngle = newTurn;
+                raiseAngle = newRaise;
+            }
+            else if (turning && IsFree(newTurn, raiseAngle, currentDepth))
+            {
+                turnAngle = newTurn;
+            }
+            else if (raising && IsFree(turnAngle, newRaise, currentDepth))
+            {
+                raiseAngle = newRaise;
+            }
+        }
 
         ApplyPose();
     }
@@ -110,6 +153,12 @@ public class CraneController : MonoBehaviour
     public void SetControlled(bool controlled)
     {
         isControlled = controlled;
+    }
+
+    private void OnToggleMagnet(InputAction.CallbackContext context)
+    {
+        if (isControlled && magnetComponent != null)
+            magnetComponent.Toggle();
     }
 
     private void StoreStartingPose(HingeJoint baseHinge, HingeJoint elbowHinge)
@@ -135,50 +184,115 @@ public class CraneController : MonoBehaviour
 
     private void ApplyPose()
     {
-        Quaternion turn = Quaternion.AngleAxis(turnAngle, Vector3.up);
-        Quaternion raise = Quaternion.AngleAxis(raiseAngle, raiseAxis);
+        GetWorldPose(turnAngle, raiseAngle, out Vector3 rotatorPosition, out Quaternion rotatorRotation,
+            out Vector3 extenderPosition, out Quaternion extenderRotation);
+
+        craneRotator.MovePosition(rotatorPosition);
+        craneRotator.MoveRotation(rotatorRotation);
+        craneExtender.MovePosition(extenderPosition);
+        craneExtender.MoveRotation(extenderRotation);
+    }
+
+    private void GetWorldPose(float turnDegrees, float raiseDegrees,
+        out Vector3 rotatorPosition, out Quaternion rotatorRotation,
+        out Vector3 extenderPosition, out Quaternion extenderRotation)
+    {
+        Quaternion turn = Quaternion.AngleAxis(turnDegrees, Vector3.up);
+        Quaternion raise = Quaternion.AngleAxis(raiseDegrees, raiseAxis);
 
         // Rotator: turn around the base
-        Vector3 rotatorPosition = basePivot + turn * (rotatorStartPosition - basePivot);
-        MovePart(craneRotator, rotatorPosition, turn * rotatorStartRotation);
+        rotatorPosition = transform.TransformPoint(basePivot + turn * (rotatorStartPosition - basePivot));
+        rotatorRotation = transform.rotation * turn * rotatorStartRotation;
 
         // Extender: raise/lower around the elbow first, then turn around the base together with the rotator
         Vector3 raisedPosition = elbowPivot + raise * (extenderStartPosition - elbowPivot);
-        Vector3 extenderPosition = basePivot + turn * (raisedPosition - basePivot);
-        MovePart(craneExtender, extenderPosition, turn * raise * extenderStartRotation);
+        extenderPosition = transform.TransformPoint(basePivot + turn * (raisedPosition - basePivot));
+        extenderRotation = transform.rotation * turn * raise * extenderStartRotation;
     }
 
-    private void MovePart(Rigidbody part, Vector3 localPosition, Quaternion localRotation)
+    // A move is allowed if it ends up clear, or at least no deeper in than the arm already is,
+    // so the arm can always back out of a wall it started inside.
+    private bool IsFree(float turnDegrees, float raiseDegrees, float currentDepth)
     {
-        part.MovePosition(transform.TransformPoint(localPosition));
-        part.MoveRotation(transform.rotation * localRotation);
+        float depth = GetPenetration(turnDegrees, raiseDegrees);
+        return depth <= blockTolerance || depth <= currentDepth;
     }
 
-    private void IgnoreCollisions()
+    // Deepest overlap between the arm, placed at the given angles, and any solid collider
+    private float GetPenetration(float turnDegrees, float raiseDegrees)
     {
-        if (ignoredColliders == null)
-            return;
+        GetWorldPose(turnDegrees, raiseDegrees, out Vector3 rotatorPosition, out Quaternion rotatorRotation,
+            out Vector3 extenderPosition, out Quaternion extenderRotation);
 
-        foreach (Collider craneCollider in GetComponentsInChildren<Collider>())
+        return Mathf.Max(
+            GetPenetration(rotatorColliders, craneRotator.transform, rotatorPosition, rotatorRotation),
+            GetPenetration(extenderColliders, craneExtender.transform, extenderPosition, extenderRotation));
+    }
+
+    private float GetPenetration(Collider[] partColliders, Transform part, Vector3 partPosition, Quaternion partRotation)
+    {
+        float deepest = 0f;
+        Quaternion toPartLocal = Quaternion.Inverse(part.rotation);
+
+        foreach (Collider partCollider in partColliders)
         {
-            foreach (Collider ignored in ignoredColliders)
+            if (!partCollider.enabled || partCollider.isTrigger)
+                continue;
+
+            // Where this collider would be if its part were at the given pose
+            Transform colliderTransform = partCollider.transform;
+            Vector3 position = partPosition + partRotation * (toPartLocal * (colliderTransform.position - part.position));
+            Quaternion rotation = partRotation * (toPartLocal * colliderTransform.rotation);
+
+            // A sphere around the collider's bounds, moved to the new pose, finds everything it could touch
+            Bounds bounds = partCollider.bounds;
+            Vector3 boundsOffset = Quaternion.Inverse(colliderTransform.rotation) * (bounds.center - colliderTransform.position);
+            Vector3 searchCenter = position + rotation * boundsOffset;
+
+            int count = Physics.OverlapSphereNonAlloc(searchCenter, bounds.extents.magnitude, overlapBuffer,
+                blockingLayers, QueryTriggerInteraction.Ignore);
+
+            for (int i = 0; i < count; i++)
             {
-                if (ignored != null && ignored != craneCollider)
-                    Physics.IgnoreCollision(craneCollider, ignored);
+                Collider other = overlapBuffer[i];
+                if (!IsSolid(other))
+                    continue;
+
+                if (Physics.ComputePenetration(partCollider, position, rotation,
+                        other, other.transform.position, other.transform.rotation,
+                        out _, out float distance))
+                {
+                    deepest = Mathf.Max(deepest, distance);
+                }
             }
         }
+
+        return deepest;
+    }
+
+    private bool IsSolid(Collider other)
+    {
+        // The crane's own colliders (root, rotator, extender, magnet) never block it
+        if (other.transform.IsChildOf(transform))
+            return false;
+
+        Rigidbody otherBody = other.attachedRigidbody;
+        return otherBody == null || otherBody.isKinematic;
     }
 
     private void AddDefaultBindings()
     {
-        if (craneMove.bindings.Count > 0)
-            return;
+        if (craneMove.bindings.Count == 0)
+        {
+            // mode=1 (Digital) keeps full speed on both axes when two keys are held
+            craneMove.AddCompositeBinding("2DVector(mode=1)")
+                .With("Up", "<Keyboard>/w")
+                .With("Down", "<Keyboard>/s")
+                .With("Left", "<Keyboard>/a")
+                .With("Right", "<Keyboard>/d");
+        }
 
-        // mode=1 (Digital) keeps full speed on both axes when two keys are held
-        craneMove.AddCompositeBinding("2DVector(mode=1)")
-            .With("Up", "<Keyboard>/w")
-            .With("Down", "<Keyboard>/s")
-            .With("Left", "<Keyboard>/a")
-            .With("Right", "<Keyboard>/d");
+        if (toggleMagnet.bindings.Count == 0)
+            toggleMagnet.AddBinding("<Keyboard>/space");
     }
 }
