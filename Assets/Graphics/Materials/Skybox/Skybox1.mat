@@ -118,7 +118,7 @@ Material:
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
     - _FogContrast: 5
-    - _FogHeight: -0.13
+    - _FogHeight: -3
     - _FogPower: 0.72
     - _GlossMapScale: 0
     - _Glossiness: 0

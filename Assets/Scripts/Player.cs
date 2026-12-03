@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
 
     public float moveSpeed = 3;
     public float jumpForce = 3;
+    public float gravityForce = 3;
 
     public bool isGrounded = true;
 
@@ -68,7 +69,7 @@ public class Player : MonoBehaviour
 
         if(!isGrounded)
         {
-            rigidbody.AddForce(-transform.up * Time.deltaTime, ForceMode.Acceleration);
+            rigidbody.AddForce(-transform.up * gravityForce * Time.deltaTime, ForceMode.Acceleration);
         }
         else
         {
@@ -79,6 +80,11 @@ public class Player : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         isGrounded = true;
+    }
+    private void OnCollisionExit(Collision collision)
+    {
+        isGrounded = false;
+        gravity = 0;
     }
 
     private void Jump(InputAction.CallbackContext ctx)
