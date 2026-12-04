@@ -1,12 +1,10 @@
+using Assets.Scripts.Debug;
 using Newtonsoft.Json;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 [ExecuteInEditMode]
 public class SaveSystem : MonoBehaviour

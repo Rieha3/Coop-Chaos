@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.Events;
 [Serializable]
-public abstract class GenericEventChannelSO<T> : DescriptionSO
+public abstract class GenericEventChannelSO<T> : DescriptionSO, IEvent
 {
     public UnityAction<T> OnEventRaised;
 

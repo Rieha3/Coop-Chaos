@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
-
-public interface IEvent<T>
+public interface IEvent
 {
-    public virtual void RaiseEvent(T parameter)
+    public virtual void RaiseEvent<T>(T parameter)
     {
 
     }
+    
 }
