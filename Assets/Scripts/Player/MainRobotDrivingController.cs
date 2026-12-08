@@ -84,26 +84,32 @@ public class MainRobotDrivingController : MonoBehaviour
     void ProcessForces()
     {
         rb.maxAngularVelocity = Mathf.Abs(maxAngularVelocity * gear);
-        rb.maxLinearVelocity = Mathf.Abs(maxLinearVelocity * gear);
+        rb.maxLinearVelocity = Mathf.Abs(maxLinearVelocity);
 
         float speed = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z).magnitude;
 
         if (leftTurn && rightTurn)
         {
             Vector3 force = new Vector3(0f, 0f, ((1 * gear) * power));
-            rb.AddRelativeForce(force);
 
-            foreach (Wheel w in leftWheels)
+
+            if(speed < maxLinearVelocity)
             {
-                w.Steer(0);
-                w.Accelerate((1 * gear) * power);
-                w.UpdatePosition();
-            }
-            foreach (Wheel w in rightWheels)
-            {
-                w.Steer(0);
-                w.Accelerate((1 * gear) * power);
-                w.UpdatePosition();
+                rb.AddRelativeForce(force);
+
+                foreach (Wheel w in leftWheels)
+                {
+                    w.Steer(0);
+                    w.Accelerate((1 * gear) * power);
+                    w.UpdatePosition();
+                }
+                foreach (Wheel w in rightWheels)
+                {
+                    w.Steer(0);
+                    w.Accelerate((1 * gear) * power);
+                    w.UpdatePosition();
+                }
+
             }
             return;
         }

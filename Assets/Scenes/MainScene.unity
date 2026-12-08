@@ -1564,7 +1564,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
       propertyPath: gravity
-      value: 41.91
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
       propertyPath: stopForce
