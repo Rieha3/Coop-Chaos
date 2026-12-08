@@ -10,6 +10,8 @@ public class DebugPanel : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI gearText;
     [SerializeField] private TextMeshProUGUI zoomText;
+    [SerializeField] private TextMeshProUGUI speedText;
+    [SerializeField] private TextMeshProUGUI torqueText;
 
     private void Start()
     {
@@ -39,6 +41,9 @@ public class DebugPanel : MonoBehaviour
             else
                 gearText.text = $"Gear: R";
 
+            Vector3 speed = new Vector3(player1.rb.linearVelocity.x, 0, player1.rb.linearVelocity.z);
+            speedText.text = $"Speed: {Math.Round(speed.magnitude, 1)}";
+            torqueText.text = $"Torque: {Math.Round(player1.rb.angularVelocity.magnitude, 2)}";
             
         }
         if(cameraControls != null)
