@@ -4,14 +4,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Buggy : MonoBehaviour
+public class MainRobotDrivingController : MonoBehaviour
 {
     public Transform gravityTarget;
     private Rigidbody rb;
 
     public InputAction leftClick;
     public InputAction rightClick;
-
     public InputAction mouseScroll;
 
     public float gear = 1;
@@ -21,10 +20,6 @@ public class Buggy : MonoBehaviour
 
     public bool autoOrient = false;
     public float autoOrientSpeed = 1f;
-
-    private float horInput;
-    private float verInput;
-    private float steerAngle;
 
     public Wheel[] leftWheels;
     public Wheel[] rightWheels;
@@ -70,7 +65,8 @@ public class Buggy : MonoBehaviour
     void Update() 
     {
         Vector3 diff = transform.position - gravityTarget.position;
-        if(autoOrient) { AutoOrient(-diff); }
+        if(autoOrient)
+            AutoOrient(-diff);
     }
 
     void FixedUpdate()
@@ -80,14 +76,10 @@ public class Buggy : MonoBehaviour
     }
     void ProcessForces()
     {
-        //Vector3 force = new Vector3(0f, 0f, verInput * power);
-        //rb.AddRelativeForce(force);
-
-        //Vector3 rforce = new Vector3(0f, horInput* torque, 0f);
-        //rb.AddRelativeTorque(rforce);
-        
-        if(leftTurn && rightTurn)
+        if (leftTurn && rightTurn)
         {
+            Vector3 force = new Vector3(0f, 0f, (1 * gear) * power);
+            rb.AddRelativeForce(force);
             foreach (Wheel w in leftWheels)
             {
                 w.Steer(0);
@@ -104,6 +96,8 @@ public class Buggy : MonoBehaviour
         }
         if(leftTurn && !rightTurn)
         {
+            Vector3 rforce = new Vector3(0f, (1 * gear) * torque, 0f);
+            rb.AddRelativeTorque(rforce);
             WheelForce(leftFrontWheel, 1, 1);
             WheelForce(rightFrontWheel, -1, -1);
             WheelForce(leftRearWheel, -1, 1);
@@ -111,6 +105,8 @@ public class Buggy : MonoBehaviour
         }
         if(rightTurn && !leftTurn)
         {
+            Vector3 rforce = new Vector3(0f, (-1 * gear) * torque, 0f);
+            rb.AddRelativeTorque(rforce);
             WheelForce(leftFrontWheel, 1, -1);
             WheelForce(rightFrontWheel, -1, 1);
             WheelForce(leftRearWheel, -1, -1);
@@ -179,7 +175,14 @@ public class Buggy : MonoBehaviour
     {
         if(ctx.performed)
         {
-            gear = Mathf.Clamp(gear += ctx.ReadValue<float>(), -1, 2);
+            float input = ctx.ReadValue<float>();
+
+            if (input < 0 && gear == 1)
+                gear = -1;
+            else if (input > 0 && gear == -1)
+                gear = 1;
+            else
+                gear = Mathf.Clamp(gear += input, -1, 2);
         }
     }
 }
