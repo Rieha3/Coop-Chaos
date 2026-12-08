@@ -1,11 +1,14 @@
 using Assets.Scripts.Debug;
+using System;
 using TMPro;
 using UnityEngine;
 public class DebugPanel : MonoBehaviour
 {
     [SerializeField] private Canvas debugCanvas;
     [SerializeField] private TextMeshProUGUI gearText;
+    [SerializeField] private TextMeshProUGUI zoomText;
     [SerializeField] private MainRobotDrivingController player1;
+    [SerializeField] private CameraControls cameraControls;
 
 
 
@@ -36,7 +39,13 @@ public class DebugPanel : MonoBehaviour
                 gearText.text = $"Gear: {player1.gear}";
             else
                 gearText.text = $"Gear: R";
-        }       
+
+            
+        }
+        if(cameraControls != null)
+        {
+            zoomText.text = $"Zoom: {Enum.GetName(typeof(ZoomLevel), cameraControls.zoomLevel)}";
+        }
     }
 
 }
