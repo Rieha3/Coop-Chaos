@@ -12,7 +12,7 @@ public class Wheel : MonoBehaviour
     private WheelCollider wcol;
     private Transform wmesh;
 
-    private void Start()
+    private void Awake()
     {
         wcol = GetComponentInChildren<WheelCollider>();
         wmesh = transform.Find("mesh_Wheel");
