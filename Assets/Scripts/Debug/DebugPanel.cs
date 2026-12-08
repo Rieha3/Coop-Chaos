@@ -4,19 +4,18 @@ using TMPro;
 using UnityEngine;
 public class DebugPanel : MonoBehaviour
 {
-    [SerializeField] private Canvas debugCanvas;
+    private Canvas debugCanvas;
+    private CameraControls cameraControls;
+    private MainRobotDrivingController player1;
+
     [SerializeField] private TextMeshProUGUI gearText;
     [SerializeField] private TextMeshProUGUI zoomText;
-    [SerializeField] private MainRobotDrivingController player1;
-    [SerializeField] private CameraControls cameraControls;
-
-
-
-
 
     private void Start()
     {
         debugCanvas = GetComponentInChildren<Canvas>();
+        player1 = FindAnyObjectByType<MainRobotDrivingController>();
+        cameraControls = FindAnyObjectByType<CameraControls>();
     }
     private void FixedUpdate()
     {

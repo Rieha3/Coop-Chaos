@@ -101,7 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e895e96e651f0cb439733053abcb13fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gravityTarget: {fileID: 0}
+  gravityTarget: {fileID: 3932373641382531116}
   leftClick:
     m_Name: Left Click
     m_Type: 0
@@ -1962,6 +1962,7 @@ MonoBehaviour:
   zoomLow: 45
   zoomMed: 70
   zoomHigh: 90
+  zoomLevel: 0
 --- !u!1 &9221414190331800960
 GameObject:
   m_ObjectHideFlags: 0
@@ -2240,6 +2241,11 @@ MonoBehaviour:
   FocusTarget: {fileID: 0}
   FocusOffset: 0
   Profile: {fileID: 11400000, guid: a2197531683e264449e04d1c88b6f1e3, type: 2}
+--- !u!4 &3932373641382531116 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1572116495439077108, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
+  m_PrefabInstance: {fileID: 2541120224797298392}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7911657493169204403 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5658779473201521259, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}

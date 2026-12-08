@@ -182,7 +182,7 @@ public class MainRobotDrivingController : MonoBehaviour
             else if (input > 0 && gear == -1)
                 gear = 1;
             else
-                gear = Mathf.Clamp(gear += input, -1, 2);
+                gear = Mathf.Clamp(gear += input, -1, 3);
         }
     }
 }
