@@ -3,7 +3,7 @@ namespace Assets.Scripts.Debug
     using UnityEngine;
     public static class Debugger
     {
-        private static DebugSO debugObject = null;
+        public static DebugSO DebugObject { get; private set; } = null;
         private static bool initialized = false;
         static Debugger()
         {
@@ -13,7 +13,7 @@ namespace Assets.Scripts.Debug
         {
             try
             {
-                debugObject = (DebugSO)Resources.Load("Debug");
+                DebugObject = (DebugSO)Resources.Load("Debug");
                 initialized = true;
                 Debug.Log("Debugger initialized");
             }
@@ -29,11 +29,11 @@ namespace Assets.Scripts.Debug
             {
                 Debug.Log(message);
             }
-            else if (debugObject.DebugStructs.Count == 0)
+            else if (DebugObject.DebugStructs.Count == 0)
             {
                 Debug.Log(message);
             }
-            else if (debugObject.IsDebugging)
+            else if (DebugObject.IsDebugging)
             {
                 SendMessage(message, DebugType.Normal);
             }
@@ -44,11 +44,11 @@ namespace Assets.Scripts.Debug
             {
                 Debug.Log(message);
             }
-            else if(debugObject.DebugStructs.Count == 0)
+            else if(DebugObject.DebugStructs.Count == 0)
             {
                 Debug.Log(message);
             }
-            else if (debugObject.IsDebugging)
+            else if (DebugObject.IsDebugging)
             {
                 SendMessage(message, debugType);
             }
@@ -56,7 +56,7 @@ namespace Assets.Scripts.Debug
 
         private static void SendMessage(string message, DebugType debugType)
         {
-            DebugStruct debugStruct = debugObject.FindDebugStruct(debugType);
+            DebugStruct debugStruct = DebugObject.FindDebugStruct(debugType);
             if(!debugStruct.enabled)
                 return;
 
