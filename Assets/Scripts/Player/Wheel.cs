@@ -12,12 +12,15 @@ public class Wheel : MonoBehaviour
     private WheelCollider wcol;
     private Transform wmesh;
 
-    private void Start()
+    private void Awake()
     {
         wcol = GetComponentInChildren<WheelCollider>();
         wmesh = transform.Find("mesh_Wheel");
     }
-
+    private void Start()
+    {
+        wcol.ConfigureVehicleSubsteps(5f, 12, 15);
+    }
     public void Steer(float steerInput)
     {
         turnAngle = steerInput * maxAngle + offset;
@@ -26,10 +29,28 @@ public class Wheel : MonoBehaviour
 
     public void Accelerate(float powerInput)
     {
-        if(powered) wcol.motorTorque = powerInput;
-        else wcol.brakeTorque = 0;
-    }
+        if (!wcol.isGrounded)
+        {
+            wcol.motorTorque = 0;
+            wcol.brakeTorque = 40000000;
+        }
+        else
+            wcol.brakeTorque = 0;
 
+        if (powered)
+        {
+            wcol.motorTorque = powerInput;
+            if(powerInput != 0)
+            {
+                wcol.brakeTorque = 0;
+            }
+        }
+    }
+    public void Brake()
+    {
+        wcol.brakeTorque = 1000000;
+        wcol.motorTorque = 0;
+    }
     public void UpdatePosition()
     {
         Vector3 pos = transform.position;

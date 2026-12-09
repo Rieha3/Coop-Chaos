@@ -1,22 +1,22 @@
-using Assets.Scripts.Debug;
 using System;
 using TMPro;
 using UnityEngine;
 public class DebugPanel : MonoBehaviour
 {
-    [SerializeField] private Canvas debugCanvas;
+    private Canvas debugCanvas;
+    private CameraControls cameraControls;
+    private MainRobotDrivingController player1;
+
     [SerializeField] private TextMeshProUGUI gearText;
     [SerializeField] private TextMeshProUGUI zoomText;
-    [SerializeField] private MainRobotDrivingController player1;
-    [SerializeField] private CameraControls cameraControls;
-
-
-
-
+    [SerializeField] private TextMeshProUGUI speedText;
+    [SerializeField] private TextMeshProUGUI torqueText;
 
     private void Start()
     {
         debugCanvas = GetComponentInChildren<Canvas>();
+        player1 = FindAnyObjectByType<MainRobotDrivingController>();
+        cameraControls = FindAnyObjectByType<CameraControls>();
     }
     private void FixedUpdate()
     {
@@ -40,6 +40,9 @@ public class DebugPanel : MonoBehaviour
             else
                 gearText.text = $"Gear: R";
 
+            Vector3 speed = new Vector3(player1.rb.linearVelocity.x, 0, player1.rb.linearVelocity.z);
+            speedText.text = $"Speed: {Math.Round(speed.magnitude, 1)}";
+            torqueText.text = $"Torque: {Math.Round(player1.rb.angularVelocity.magnitude, 2)}";
             
         }
         if(cameraControls != null)

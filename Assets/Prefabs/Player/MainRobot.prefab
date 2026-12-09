@@ -49,10 +49,10 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 397810465617800508}
   serializedVersion: 5
-  m_Mass: 2000
-  m_LinearDamping: 1
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_Mass: 1500
+  m_LinearDamping: 1.3
+  m_AngularDamping: 1
+  m_CenterOfMass: {x: 0, y: -0.3, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
@@ -61,7 +61,7 @@ Rigidbody:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 256
-  m_ImplicitCom: 1
+  m_ImplicitCom: 0
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e895e96e651f0cb439733053abcb13fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gravityTarget: {fileID: 0}
+  rb: {fileID: 0}
   leftClick:
     m_Name: Left Click
     m_Type: 0
@@ -173,9 +173,14 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   gear: 1
-  power: 8000
-  torque: 5200
-  gravity: 0
+  maxGear: 3
+  power: 15000
+  torque: 100
+  stopForce: -2
+  fullTurnSpeedThreshold: 20
+  gravity: 100
+  maxAngularVelocity: 1.25
+  maxLinearVelocity: 45
   autoOrient: 0
   autoOrientSpeed: 0
   leftWheels:
@@ -237,7 +242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   powered: 1
-  maxAngle: 30
+  maxAngle: 45
   offset: 0
 --- !u!1 &2833977750138285389
 GameObject:
@@ -264,13 +269,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2833977750138285389}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.022402566, y: -0.03917554, z: -0.032899305, w: 0.9984393}
+  m_LocalPosition: {x: -0.04319918, y: -0.03804618, z: 0.015888095}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 558366911556174213}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 2.416, y: -4.576, z: -3.871}
 --- !u!146 &4360839940734312970
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -287,7 +292,7 @@ WheelCollider:
     targetPosition: 0.5
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
-  m_Mass: 20
+  m_Mass: 100
   m_WheelDampingRate: 0.25
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
@@ -298,9 +303,9 @@ WheelCollider:
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
+    m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 1
+    m_Stiffness: 0.7
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -427,13 +432,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3906005379498525128}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.022402566, y: 0.03917554, z: 0.032899305, w: 0.9984393}
+  m_LocalPosition: {x: 0.03796488, y: 0.029405072, z: -0.060866833}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 165659702428837359}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 2.416, y: 4.576, z: 3.871}
 --- !u!146 &5004921056005246025
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -450,7 +455,7 @@ WheelCollider:
     targetPosition: 0.5
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
-  m_Mass: 20
+  m_Mass: 100
   m_WheelDampingRate: 0.25
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
@@ -461,9 +466,9 @@ WheelCollider:
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
+    m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 1
+    m_Stiffness: 0.7
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -520,7 +525,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   powered: 1
-  maxAngle: 30
+  maxAngle: 45
   offset: 0
 --- !u!1 &4852354798629962367
 GameObject:
@@ -569,7 +574,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   powered: 1
-  maxAngle: 30
+  maxAngle: 45
   offset: 0
 --- !u!1 &4970793968312133129
 GameObject:
@@ -1174,7 +1179,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7250262141979882354}
   serializedVersion: 5
-  m_Mass: 20
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: -14.29, z: 0}
@@ -1788,7 +1793,7 @@ WheelCollider:
     targetPosition: 0.5
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
-  m_Mass: 20
+  m_Mass: 100
   m_WheelDampingRate: 0.25
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
@@ -1799,9 +1804,9 @@ WheelCollider:
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
+    m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 1
+    m_Stiffness: 0.7
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1858,7 +1863,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   powered: 1
-  maxAngle: 30
+  maxAngle: 45
   offset: 0
 --- !u!1 &8980589233918677183
 GameObject:
@@ -1962,6 +1967,7 @@ MonoBehaviour:
   zoomLow: 45
   zoomMed: 70
   zoomHigh: 90
+  zoomLevel: 0
 --- !u!1 &9221414190331800960
 GameObject:
   m_ObjectHideFlags: 0
@@ -1987,13 +1993,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9221414190331800960}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.022402566, y: -0.03917554, z: -0.032899305, w: 0.9984393}
+  m_LocalPosition: {x: 0.062007725, y: 0.017601758, z: 0.021264732}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2707430153061898988}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 2.416, y: -4.576, z: -3.871}
 --- !u!146 &8241637156601797554
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -2010,7 +2016,7 @@ WheelCollider:
     targetPosition: 0.5
   m_SuspensionDistance: 0.3
   m_ForceAppPointDistance: 0
-  m_Mass: 20
+  m_Mass: 100
   m_WheelDampingRate: 0.25
   m_ForwardFriction:
     m_ExtremumSlip: 0.4
@@ -2021,9 +2027,9 @@ WheelCollider:
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1
-    m_AsymptoteSlip: 0.5
+    m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 1
+    m_Stiffness: 0.7
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
