@@ -64,14 +64,12 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
         rightClick.Enable();
         mouseScroll.Enable();
     }
-
     void Update() 
     {
         //Vector3 diff = transform.position - gravityTarget.position;
         //if(autoOrient)
         //    AutoOrient(-diff);
     }
-
     void FixedUpdate()
     {
         ProcessForces();
@@ -87,12 +85,9 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
         if (leftTurn && rightTurn)
         {
             Vector3 force = new Vector3(0f, 0f, ((1 * gear) * power));
-
-
             if(speed < maxLinearVelocity)
             {
                 //rb.AddRelativeForce(force);
-
                 foreach (Wheel w in leftWheels)
                 {
                     w.Steer(0);
@@ -105,21 +100,20 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
                     w.Accelerate((1 * gear) * power);
                     w.UpdatePosition();
                 }
-
             }
             return;
         }
+
         if(leftTurn && !rightTurn)
         {
             Vector3 rforce = new Vector3(0f, (1 * gear) * torque, 0f);
-
             if (speed > fullTurnSpeedThreshold)
             {
                 //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, 1, 1);
                 WheelForce(rightFrontWheel, 1, 1);
-                WheelForce(leftRearWheel, 0, 1);
-                WheelForce(rightRearWheel, 0, 1);
+                WheelForce(leftRearWheel, 0, 0);
+                WheelForce(rightRearWheel, 0, 0);
             }
             else
             {
@@ -131,18 +125,16 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
             }
 
         }
-        if(rightTurn && !leftTurn)
+        else if(rightTurn && !leftTurn)
         {
             Vector3 rforce = new Vector3(0f, (-1 * gear) * torque, 0f);
-
-
             if(speed > fullTurnSpeedThreshold)
             {
                 //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, -1, 1);
                 WheelForce(rightFrontWheel, -1, 1);
-                WheelForce(leftRearWheel, 0, 1);
-                WheelForce(rightRearWheel, 0, 1);
+                WheelForce(leftRearWheel, 0, 0);
+                WheelForce(rightRearWheel, 0, 0);
             }
             else
             {
@@ -151,43 +143,62 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
                 WheelForce(rightFrontWheel, -1, 1);
                 WheelForce(leftRearWheel, -1, -1);
                 WheelForce(rightRearWheel, 1, 1);
-
             }
         }
-
-        if(!leftTurn && !rightTurn)
+        else if(speed > 0)
         {
-            if(speed > 0)
+            rb.AddForce(-transform.forward * 5000);
+            rb.AddForce(-transform.up * 5);
+            foreach (Wheel w in leftWheels)
             {
-                foreach (Wheel w in leftWheels)
-                {
-                    w.Steer(0);
-                    w.Accelerate(-stopForce);
-                    w.UpdatePosition();
-                }
-                foreach (Wheel w in rightWheels)
-                {
-                    w.Steer(0);
-                    w.Accelerate(-stopForce);
-                    w.UpdatePosition();
-                }
+                w.Steer(0);
+                w.Brake();
+                w.UpdatePosition();
             }
-            else
+            foreach (Wheel w in rightWheels)
             {
-                foreach (Wheel w in leftWheels)
-                {
-                    w.Steer(0);
-                    w.Accelerate(0);
-                    w.UpdatePosition();
-                }
-                foreach (Wheel w in rightWheels)
-                {
-                    w.Steer(0);
-                    w.Accelerate(0);
-                    w.UpdatePosition();
-                }
+                w.Steer(0);
+                w.Brake();
+                w.UpdatePosition();
             }
         }
+        else
+        {
+
+        }
+        //if(!leftTurn && !rightTurn)
+        //{
+        //    if(speed > 0)
+        //    {
+        //        foreach (Wheel w in leftWheels)
+        //        {
+        //            w.Steer(0);
+        //            w.Brake();
+        //            w.UpdatePosition();
+        //        }
+        //        foreach (Wheel w in rightWheels)
+        //        {
+        //            w.Steer(0);
+        //            w.Brake();
+        //            w.UpdatePosition();
+        //        }
+        //    }
+        //    else
+        //    {
+        //        foreach (Wheel w in leftWheels)
+        //        {
+        //            w.Steer(0);
+        //            w.Brake();
+        //            w.UpdatePosition();
+        //        }
+        //        foreach (Wheel w in rightWheels)
+        //        {
+        //            w.Steer(0);
+        //            w.Brake();
+        //            w.UpdatePosition();
+        //        }
+        //    }
+        //}
     }
     private void WheelForce(Wheel w, float dir, float force)
     {
