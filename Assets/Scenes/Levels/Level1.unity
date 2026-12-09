@@ -128,33 +128,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 243099412}
-  - component: {fileID: 243099411}
+  - component: {fileID: 243099413}
   m_Layer: 0
-  m_Name: GameInitialize
+  m_Name: GameInitializer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &243099411
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 243099410}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f44eebf4aaa5004384f0635121b278c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameInitialize
-  prafabList:
-  - {fileID: 7015284673079748559, guid: 25454152e42e09f40a1dcd510effbe4d, type: 3}
-  - {fileID: 703475149588652186, guid: 854d7e012da35f74896276be9c99e6bc, type: 3}
-  - {fileID: 5724462739854849293, guid: 19160998871395f4c9eeeae9e8530728, type: 3}
-  - {fileID: 2294733011217612491, guid: 3eda71331589a9c44aaa9da18862ba9d, type: 3}
-  - {fileID: 397810465617800508, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-  - {fileID: 756677591153067019, guid: 50a2b05d0087e6b4580794c56074918c, type: 3}
 --- !u!4 &243099412
 Transform:
   m_ObjectHideFlags: 0
@@ -170,6 +151,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &243099413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243099410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 185fa378a4acc954fb003e4a27d00740, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameInitializer
+  prefabList:
+  - {fileID: 7015284673079748559, guid: 25454152e42e09f40a1dcd510effbe4d, type: 3}
+  - {fileID: 703475149588652186, guid: 854d7e012da35f74896276be9c99e6bc, type: 3}
+  - {fileID: 5724462739854849293, guid: 19160998871395f4c9eeeae9e8530728, type: 3}
+  - {fileID: 2294733011217612491, guid: 3eda71331589a9c44aaa9da18862ba9d, type: 3}
+  - {fileID: 397810465617800508, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
+  - {fileID: 6728361442455356624, guid: e3bd5b18bdc453540a8c295285791b94, type: 3}
+  monos: []
 --- !u!1 &983479007
 GameObject:
   m_ObjectHideFlags: 1

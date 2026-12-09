@@ -1,41 +1,39 @@
-namespace Assets.Scripts.Events
+
+using System.Collections.Generic;
+using UnityEngine;
+public static class EventHandler
 {
-    using System.Collections.Generic;
-    using UnityEngine;
-    public static class EventHandler
+    private static IEvent[] events;
+    private static Object[] eventObjs;
+
+    private static List<IEvent> eventList = new();
+    private static bool initialized = false;
+
+    static EventHandler()
     {
-        private static IEvent[] events;
-        private static Object[] eventObjs;
+        Init();
+    }
 
-        private static List<IEvent> eventList = new();
-        private static bool initialized = false;
-
-        static EventHandler()
+    private static void Init()
+    {
+        try
         {
-            Init();
-        }
-
-        private static void Init()
-        {
-            try
+            eventObjs = Resources.LoadAll("EventChannels", typeof(IEvent));
+            foreach (var item in eventObjs)
             {
-                eventObjs = Resources.LoadAll("EventChannels", typeof(IEvent));
-                foreach (var item in eventObjs)
-                {
-                    eventList.Add((IEvent)item);
-                }
-                initialized = true;
-                Debug.Log("Events found: " + eventList.Count);
+                eventList.Add((IEvent)item);
             }
-            catch
-            {
-                Debug.LogWarning("Event objects not found!");
-            }
+            initialized = true;
+            Debug.Log("Events found: " + eventList.Count);
         }
-
-        public static void RegisterToEvent()
+        catch
         {
+            Debug.LogWarning("Event objects not found!");
+        }
+    }
+
+    public static void RegisterToEvent()
+    {
    
-        }
     }
 }

@@ -18,8 +18,8 @@ MonoBehaviour:
     enabled: 1
     color: {r: 0.7924528, g: 0.7924528, b: 0.7924528, a: 1}
   - type: 1
-    enabled: 0
+    enabled: 1
     color: {r: 0.4811321, g: 0, b: 0.47774932, a: 1}
   - type: 2
-    enabled: 0
+    enabled: 1
     color: {r: 0.06751389, g: 0.38679248, b: 0, a: 1}

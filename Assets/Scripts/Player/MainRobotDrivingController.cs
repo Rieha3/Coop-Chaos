@@ -1,13 +1,9 @@
-using Assets.Scripts.Debug;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
-public class MainRobotDrivingController : MonoBehaviour
+public class MainRobotDrivingController : MonoBehaviour, IInit
 {
-    public Transform gravityTarget;
+    //public Transform gravityTarget;
     [HideInInspector] public Rigidbody rb;
 
     public InputAction leftClick;
@@ -71,9 +67,9 @@ public class MainRobotDrivingController : MonoBehaviour
 
     void Update() 
     {
-        Vector3 diff = transform.position - gravityTarget.position;
-        if(autoOrient)
-            AutoOrient(-diff);
+        //Vector3 diff = transform.position - gravityTarget.position;
+        //if(autoOrient)
+        //    AutoOrient(-diff);
     }
 
     void FixedUpdate()
@@ -95,7 +91,7 @@ public class MainRobotDrivingController : MonoBehaviour
 
             if(speed < maxLinearVelocity)
             {
-                rb.AddRelativeForce(force);
+                //rb.AddRelativeForce(force);
 
                 foreach (Wheel w in leftWheels)
                 {
@@ -119,7 +115,7 @@ public class MainRobotDrivingController : MonoBehaviour
 
             if (speed > fullTurnSpeedThreshold)
             {
-                rb.AddRelativeTorque(rforce);
+                //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, 1, 1);
                 WheelForce(rightFrontWheel, 1, 1);
                 WheelForce(leftRearWheel, 0, 1);
@@ -127,7 +123,7 @@ public class MainRobotDrivingController : MonoBehaviour
             }
             else
             {
-                rb.AddRelativeTorque(rforce);
+                //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, 1, 1);
                 WheelForce(rightFrontWheel, -1, -1);
                 WheelForce(leftRearWheel, -1, 1);
@@ -142,7 +138,7 @@ public class MainRobotDrivingController : MonoBehaviour
 
             if(speed > fullTurnSpeedThreshold)
             {
-                rb.AddRelativeTorque(rforce);
+                //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, -1, 1);
                 WheelForce(rightFrontWheel, -1, 1);
                 WheelForce(leftRearWheel, 0, 1);
@@ -150,7 +146,7 @@ public class MainRobotDrivingController : MonoBehaviour
             }
             else
             {
-                rb.AddRelativeTorque(rforce);
+                //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, 1, -1);
                 WheelForce(rightFrontWheel, -1, 1);
                 WheelForce(leftRearWheel, -1, -1);
@@ -191,31 +187,24 @@ public class MainRobotDrivingController : MonoBehaviour
                     w.UpdatePosition();
                 }
             }
-
         }
     }
-
     private void WheelForce(Wheel w, float dir, float force)
     {
         w.Steer(dir);
         w.Accelerate((force * gear) * power);
         w.UpdatePosition();
     }
-
     void ProcessGravity()
     {
-        Vector3 diff = transform.position - gravityTarget.position;
-
-
+        //Vector3 diff = transform.position - gravityTarget.position;
         rb.AddForce(Vector3.down * gravity * (rb.mass));
     }
-
     void AutoOrient(Vector3 down)
     {
         Quaternion orientationDirection = Quaternion.FromToRotation(-transform.up, down) * transform.rotation;
         transform.rotation = Quaternion.Slerp(transform.rotation, orientationDirection, autoOrientSpeed * Time.deltaTime);
     }
-
     void ProcessLeftClickInput(InputAction.CallbackContext ctx)
     {
         if (ctx.started)
@@ -251,5 +240,9 @@ public class MainRobotDrivingController : MonoBehaviour
             else
                 gear = Mathf.Clamp(gear += input, -1, maxGear);
         }
+    }
+    public void Init()
+    {
+        Debugger.Log(this.name + " initialized");
     }
 }

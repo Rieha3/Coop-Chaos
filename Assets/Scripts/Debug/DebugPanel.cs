@@ -1,4 +1,3 @@
-using Assets.Scripts.Debug;
 using System;
 using TMPro;
 using UnityEngine;

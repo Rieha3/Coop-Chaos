@@ -26,10 +26,20 @@ public class Wheel : MonoBehaviour
 
     public void Accelerate(float powerInput)
     {
-        if(powered) wcol.motorTorque = powerInput;
-        else wcol.brakeTorque = 0;
-    }
+        if(powered)
+        {
+            wcol.motorTorque = powerInput;
+        }
+        else
+            wcol.brakeTorque = 0;
 
+        if (powerInput < -99)
+        {
+            wcol.brakeTorque = 100;
+        }
+        else
+            wcol.brakeTorque = 0;
+    }
     public void UpdatePosition()
     {
         Vector3 pos = transform.position;

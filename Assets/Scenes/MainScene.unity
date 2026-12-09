@@ -1387,11 +1387,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 50a2b05d0087e6b4580794c56074918c, type: 3}
---- !u!4 &5346508286518833363 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1323810010148823378, guid: 3eda71331589a9c44aaa9da18862ba9d, type: 3}
-  m_PrefabInstance: {fileID: 110376044243912821}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6848737691699282903
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1518,77 +1513,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainRobot
       objectReference: {fileID: 0}
-    - target: {fileID: 3477819579789036612, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: maxAngle
-      value: 45
-      objectReference: {fileID: 0}
-    - target: {fileID: 4375176375581558891, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: powered
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4375176375581558891, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: maxAngle
-      value: 45
-      objectReference: {fileID: 0}
-    - target: {fileID: 6024300722210994132, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: m_Constraints
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6024300722210994132, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: m_LinearDamping
-      value: 1.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6024300722210994132, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: m_AngularDamping
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6085525436444770927, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: maxAngle
-      value: 45
-      objectReference: {fileID: 0}
-    - target: {fileID: 6554390895725275161, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: powered
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6554390895725275161, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: maxAngle
-      value: 45
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: power
-      value: 15000
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: torque
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: gravity
-      value: 100
-      objectReference: {fileID: 0}
     - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
       propertyPath: stopForce
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: autoOrient
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: gravityTarget
-      value: 
-      objectReference: {fileID: 5346508286518833363}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: autoOrientSpeed
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: maxAngularVelocity
-      value: 1.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: fullTurnSpeedThreshold
-      value: 20
+      value: -100
       objectReference: {fileID: 0}
     - target: {fileID: 8194409447330950594, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
       propertyPath: m_LocalPosition.x
