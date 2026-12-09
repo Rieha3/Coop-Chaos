@@ -50,8 +50,8 @@ Rigidbody:
   m_GameObject: {fileID: 397810465617800508}
   serializedVersion: 5
   m_Mass: 1500
-  m_LinearDamping: 1.3
-  m_AngularDamping: 1
+  m_LinearDamping: 0.2
+  m_AngularDamping: 0.55
   m_CenterOfMass: {x: 0, y: -0.3, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -174,13 +174,16 @@ MonoBehaviour:
     m_Priority: 0
   gear: 1
   maxGear: 3
-  power: 15000
+  power: 14000
   torque: 100
   stopForce: -2
-  fullTurnSpeedThreshold: 20
+  fullTurnSpeedThreshold: 22.5
   gravity: 100
-  maxAngularVelocity: 1.25
-  maxLinearVelocity: 45
+  angularVelocityGearMod: 1.25
+  linearVelocityGearMod: 22.5
+  minAngularVelocity: 1.75
+  maxAngularVelocity: 3.5
+  maxLinearVelocity: 50
   autoOrient: 0
   autoOrientSpeed: 0
   leftWheels:
@@ -269,13 +272,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2833977750138285389}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.022402566, y: -0.03917554, z: -0.032899305, w: 0.9984393}
-  m_LocalPosition: {x: -0.04319918, y: -0.03804618, z: 0.015888095}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 558366911556174213}
-  m_LocalEulerAnglesHint: {x: 2.416, y: -4.576, z: -3.871}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &4360839940734312970
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -302,10 +305,10 @@ WheelCollider:
     m_Stiffness: 1
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
+    m_ExtremumValue: 0.5
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 0.7
+    m_Stiffness: 1
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -432,13 +435,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3906005379498525128}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.022402566, y: 0.03917554, z: 0.032899305, w: 0.9984393}
-  m_LocalPosition: {x: 0.03796488, y: 0.029405072, z: -0.060866833}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 165659702428837359}
-  m_LocalEulerAnglesHint: {x: 2.416, y: 4.576, z: 3.871}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &5004921056005246025
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -465,10 +468,10 @@ WheelCollider:
     m_Stiffness: 1
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
+    m_ExtremumValue: 0.5
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 0.7
+    m_Stiffness: 1
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1182,7 +1185,7 @@ Rigidbody:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: -14.29, z: 0}
+  m_CenterOfMass: {x: 0, y: -0.2, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
@@ -1193,7 +1196,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 0
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -1803,10 +1806,10 @@ WheelCollider:
     m_Stiffness: 1
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
+    m_ExtremumValue: 0.5
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 0.7
+    m_Stiffness: 1
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1993,13 +1996,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9221414190331800960}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.022402566, y: -0.03917554, z: -0.032899305, w: 0.9984393}
-  m_LocalPosition: {x: 0.062007725, y: 0.017601758, z: 0.021264732}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2707430153061898988}
-  m_LocalEulerAnglesHint: {x: 2.416, y: -4.576, z: -3.871}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &8241637156601797554
 WheelCollider:
   m_ObjectHideFlags: 0
@@ -2026,10 +2029,10 @@ WheelCollider:
     m_Stiffness: 1
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
-    m_ExtremumValue: 1
+    m_ExtremumValue: 0.5
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 0.7
+    m_Stiffness: 1
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

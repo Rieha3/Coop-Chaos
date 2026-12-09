@@ -41,8 +41,8 @@ public class DebugPanel : MonoBehaviour
                 gearText.text = $"Gear: R";
 
             Vector3 speed = new Vector3(player1.rb.linearVelocity.x, 0, player1.rb.linearVelocity.z);
-            speedText.text = $"Speed: {Math.Round(speed.magnitude, 1)}";
-            torqueText.text = $"Torque: {Math.Round(player1.rb.angularVelocity.magnitude, 2)}";
+            speedText.text = $"Speed: {Math.Round(speed.magnitude, 1, MidpointRounding.AwayFromZero)}";
+            torqueText.text = $"Torque: {Math.Round(player1.rb.angularVelocity.magnitude, 1, MidpointRounding.AwayFromZero)}";
             
         }
         if(cameraControls != null)

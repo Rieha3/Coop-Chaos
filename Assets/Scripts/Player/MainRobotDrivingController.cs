@@ -18,7 +18,11 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
     public float fullTurnSpeedThreshold = 15f;
     public float gravity = 9.81f;
 
-    public float maxAngularVelocity = 3f;
+    public float angularVelocityGearMod = 1.5f;
+    public float linearVelocityGearMod = 1.25f;
+
+    public float minAngularVelocity = 2f;
+    public float maxAngularVelocity = 3.5f;
     public float maxLinearVelocity = 45f;
 
     public bool autoOrient = false;
@@ -77,14 +81,14 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
     }
     void ProcessForces()
     {
-        rb.maxAngularVelocity = Mathf.Abs(maxAngularVelocity * gear);
-        rb.maxLinearVelocity = Mathf.Abs(maxLinearVelocity);
+        rb.maxAngularVelocity = Mathf.Clamp(Mathf.Abs(angularVelocityGearMod * gear), minAngularVelocity , maxAngularVelocity);
+        rb.maxLinearVelocity = Mathf.Clamp(Mathf.Abs(linearVelocityGearMod * gear), 0, maxLinearVelocity);
 
         float speed = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z).magnitude;
 
         if (leftTurn && rightTurn)
         {
-            Vector3 force = new Vector3(0f, 0f, ((1 * gear) * power));
+            Vector3 force = new Vector3(0f, 0f, ((1 * gear + (Mathf.Sqrt(gear))) * power));
             if(speed < maxLinearVelocity)
             {
                 //rb.AddRelativeForce(force);
@@ -145,7 +149,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
                 WheelForce(rightRearWheel, 1, 1);
             }
         }
-        else if(speed > 0)
+        else if(speed > 1 && !leftTurn && !rightTurn)
         {
             rb.AddForce(-transform.forward * 5000);
             rb.AddForce(-transform.up * 5);
@@ -164,7 +168,18 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
         }
         else
         {
-
+            foreach (Wheel w in leftWheels)
+            {
+                w.Steer(0);
+                w.Brake();
+                w.UpdatePosition();
+            }
+            foreach (Wheel w in rightWheels)
+            {
+                w.Steer(0);
+                w.Brake();
+                w.UpdatePosition();
+            }
         }
         //if(!leftTurn && !rightTurn)
         //{
