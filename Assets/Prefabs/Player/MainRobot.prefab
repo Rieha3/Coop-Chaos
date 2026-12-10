@@ -192,15 +192,15 @@ MonoBehaviour:
   - gear: -1
     powerModifier: -1.25
     maxAngularVelocity: 2
-    maxLinearVelocity: 20
+    maxLinearVelocity: 15
   - gear: 1
     powerModifier: 1.25
     maxAngularVelocity: 2
-    maxLinearVelocity: 20
+    maxLinearVelocity: 15
   - gear: 2
     powerModifier: 1
     maxAngularVelocity: 2.5
-    maxLinearVelocity: 25
+    maxLinearVelocity: 20
   - gear: 3
     powerModifier: 1
     maxAngularVelocity: 3
@@ -2321,7 +2321,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 670073118568137005, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 96.8
+      value: 89.3
       objectReference: {fileID: 0}
     - target: {fileID: 670073118568137005, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2329,19 +2329,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 670073118568137005, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6769657
+      value: 0.6834831
       objectReference: {fileID: 0}
     - target: {fileID: 670073118568137005, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.45599693
+      value: 0.4461688
       objectReference: {fileID: 0}
     - target: {fileID: 670073118568137005, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.47917274
+      value: -0.48378596
       objectReference: {fileID: 0}
     - target: {fileID: 670073118568137005, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.3227657
+      value: 0.3158091
       objectReference: {fileID: 0}
     - target: {fileID: 1572116495439077108, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2349,7 +2349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1572116495439077108, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 96.8
+      value: 89.3
       objectReference: {fileID: 0}
     - target: {fileID: 1572116495439077108, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2357,19 +2357,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1572116495439077108, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6769657
+      value: 0.6834831
       objectReference: {fileID: 0}
     - target: {fileID: 1572116495439077108, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.45599693
+      value: 0.4461688
       objectReference: {fileID: 0}
     - target: {fileID: 1572116495439077108, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.47917274
+      value: -0.48378596
       objectReference: {fileID: 0}
     - target: {fileID: 1572116495439077108, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.3227657
+      value: 0.3158091
       objectReference: {fileID: 0}
     - target: {fileID: 1793931525269301935, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: FollowOffset.x
@@ -2377,7 +2377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1793931525269301935, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: FollowOffset.y
-      value: 96.8
+      value: 89.3
       objectReference: {fileID: 0}
     - target: {fileID: 2393149811443078500, guid: 53705b4b18f9a664e9ba94cb3b1da54b, type: 3}
       propertyPath: Target.TrackingTarget
@@ -2495,7 +2495,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollowZoom
   Width: 100
-  Damping: 4.8
+  Damping: 13.72
   FovRange: {x: 90, y: 105.04225}
 --- !u!114 &8715735478281279280
 MonoBehaviour:

@@ -147,10 +147,10 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
             else
             {
                 //rb.AddRelativeTorque(rforce);
-                WheelForce(leftFrontWheel, 1, 1);
-                WheelForce(rightFrontWheel, -1, -1);
-                WheelForce(leftRearWheel, -1, 1);
-                WheelForce(rightRearWheel, 1, -1);
+                WheelForce(leftFrontWheel, 1, 0.75f);
+                WheelForce(rightFrontWheel, -1, -0.75f);
+                WheelForce(leftRearWheel, -1, 0.75f);
+                WheelForce(rightRearWheel, 1, -0.75f);
             }
 
         }
@@ -168,10 +168,10 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
             else
             {
                 //rb.AddRelativeTorque(rforce);
-                WheelForce(leftFrontWheel, 1, -1);
-                WheelForce(rightFrontWheel, -1, 1);
-                WheelForce(leftRearWheel, -1, -1);
-                WheelForce(rightRearWheel, 1, 1);
+                WheelForce(leftFrontWheel, 1, -0.75f);
+                WheelForce(rightFrontWheel, -1, 0.75f);
+                WheelForce(leftRearWheel, -1, -0.75f);
+                WheelForce(rightRearWheel, 1, 0.75f);
             }
         }
         else if(speed > 1 && !leftTurn && !rightTurn)
