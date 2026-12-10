@@ -46,6 +46,12 @@ public class Wheel : MonoBehaviour
             }
         }
     }
+
+    public bool IsGrounded()
+    {
+        return wcol.isGrounded;
+    }
+
     public void Brake()
     {
         wcol.brakeTorque = 1000000;

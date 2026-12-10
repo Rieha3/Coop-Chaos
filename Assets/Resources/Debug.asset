@@ -23,3 +23,6 @@ MonoBehaviour:
   - type: 2
     enabled: 1
     color: {r: 0.06751389, g: 0.38679248, b: 0, a: 1}
+  - type: 3
+    enabled: 1
+    color: {r: 0.7830189, g: 0.34165284, b: 0, a: 1}

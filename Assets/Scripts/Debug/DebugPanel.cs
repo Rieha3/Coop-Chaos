@@ -5,17 +5,26 @@ public class DebugPanel : MonoBehaviour
 {
     private Canvas debugCanvas;
     private CameraControls cameraControls;
+    private MainRobotInput mainRobotInput;
     private MainRobotDrivingController player1;
+    private CraneController player2;
 
     [SerializeField] private TextMeshProUGUI gearText;
     [SerializeField] private TextMeshProUGUI zoomText;
     [SerializeField] private TextMeshProUGUI speedText;
     [SerializeField] private TextMeshProUGUI torqueText;
 
+    [SerializeField] private GameObject player1Panel;
+    [SerializeField] private GameObject player1EmotePanel;
+    [SerializeField] private GameObject player2Panel;
+
+
     private void Start()
     {
         debugCanvas = GetComponentInChildren<Canvas>();
         player1 = FindAnyObjectByType<MainRobotDrivingController>();
+        player2 = FindAnyObjectByType<CraneController>();
+        mainRobotInput = FindAnyObjectByType<MainRobotInput>();
         cameraControls = FindAnyObjectByType<CameraControls>();
     }
     private void FixedUpdate()
@@ -51,6 +60,26 @@ public class DebugPanel : MonoBehaviour
         {
             zoomText.text = $"Zoom: {Enum.GetName(typeof(ZoomLevel), cameraControls.zoomLevel)}";
         }
+        if(mainRobotInput.driverReadyToChange)
+        {
+            player1Panel.SetActive(true);
+        }
+        else
+            player1Panel.SetActive(false);
+
+        if(mainRobotInput.operatorReadyToChange)
+        {
+            player2Panel.SetActive(true);
+        }
+        else
+            player2Panel.SetActive(false);
+
+        if(mainRobotInput.showEmoteWheel)
+            player1EmotePanel.SetActive(true);
+        else
+            player1EmotePanel.SetActive(false);
+
+
     }
 
 }

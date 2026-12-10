@@ -7,6 +7,7 @@ public enum DebugType
     Normal,
     Animation,
     Collision,
+    Input
 }
 
 [Serializable]

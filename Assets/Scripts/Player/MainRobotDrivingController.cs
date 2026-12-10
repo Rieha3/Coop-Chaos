@@ -40,8 +40,12 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
     public Wheel leftRearWheel;
     public Wheel rightRearWheel;
 
+
+    public bool readyToChange = false;
     public bool leftTurn = false;
     public bool rightTurn = false;
+
+    public bool isGrounded;
 
 
     private void OnEnable()
@@ -84,12 +88,34 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
         ProcessForces();
         ProcessGravity();
     }
+    private bool IsGrounded()
+    {
+        foreach (var wheel in leftWheels)
+        {
+            if (wheel.IsGrounded())
+            {
+                isGrounded = true;
+                return true;
+            }
+        }
+        foreach (var wheel in rightWheels)
+        {
+            if (wheel.IsGrounded())
+            {
+                isGrounded = true;
+                return true;
+            }
+        }
+        isGrounded = false;
+        return false;
+    }
     void ProcessForces()
     {
-        //rb.maxAngularVelocity = Mathf.Clamp(Mathf.Abs(angularVelocityGearMod * gearIndex), minAngularVelocity , maxAngularVelocity);
-        //rb.maxLinearVelocity = Mathf.Clamp(Mathf.Abs(linearVelocityGearMod * gearIndex), 0, maxLinearVelocity);
+        if (IsGrounded())
+            rb.maxLinearVelocity = gears[gearIndex].maxLinearVelocity;
+        else
+            rb.maxLinearVelocity = 9999999;
 
-        rb.maxLinearVelocity = gears[gearIndex].maxLinearVelocity;
         rb.maxAngularVelocity = gears[gearIndex].maxAngularVelocity;
 
         float speed = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z).magnitude;
@@ -259,6 +285,11 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
             float input = ctx.ReadValue<float>();
             gearIndex = Mathf.Clamp(gearIndex += Mathf.RoundToInt(input), 0, maxGear);
         }
+    }
+    public void ReadyDrone(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed)
+            readyToChange = !readyToChange;
     }
     public void Init()
     {
