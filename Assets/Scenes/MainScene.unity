@@ -162,7 +162,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 135672959}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 087cc4de311229a4a8627f11b8246f2a, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -761,6 +761,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 246670135}
+    - target: {fileID: 2889892158118395025, guid: 3eda71331589a9c44aaa9da18862ba9d, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 13400000, guid: 087cc4de311229a4a8627f11b8246f2a, type: 2}
     - target: {fileID: 3363868773414134557, guid: 3eda71331589a9c44aaa9da18862ba9d, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -1456,6 +1460,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Global Volume
       objectReference: {fileID: 0}
+    - target: {fileID: 703475149588652186, guid: d3dabe75697333347a3bb18437421afe, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2933544148269686863, guid: d3dabe75697333347a3bb18437421afe, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1512,50 +1520,6 @@ PrefabInstance:
     - target: {fileID: 397810465617800508, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
       propertyPath: m_Name
       value: MainRobot
-      objectReference: {fileID: 0}
-    - target: {fileID: 6024300722210994132, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: m_AngularDamping
-      value: 0.55
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: power
-      value: 14000
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: angularVelocity
-      value: 1.66
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: maxLinearVelocity
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: maxAngularVelocity
-      value: 3.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: minAngularVelocity
-      value: 1.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: linearVelocityGearMod
-      value: 22.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: angularVelocityGearMod
-      value: 1.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 6886208944852032509, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: fullTurnSpeedThreshold
-      value: 22.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7828201206923773688, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: m_UseGravity
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7828201206923773688, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
-      propertyPath: m_CenterOfMass.y
-      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 8194409447330950594, guid: d69ed9b0196221e4ca16451d693d709b, type: 3}
       propertyPath: m_LocalPosition.x

@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,8 +12,8 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
     public InputAction rightClick;
     public InputAction mouseScroll;
 
-    public float gear = 1;
-    public float maxGear = 3f;
+    public int gearIndex = 1;
+    public int maxGear = 3;
     public float power = 15000f;
     public float torque = 500f;
     public float stopForce = 0.5f;
@@ -27,6 +29,8 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
 
     public bool autoOrient = false;
     public float autoOrientSpeed = 1f;
+
+    [SerializeField] private List<Gear> gears = new();
 
     public Wheel[] leftWheels;
     public Wheel[] rightWheels;
@@ -63,6 +67,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
 
     void Start()
     {
+        maxGear = gears.Count - 1;
         rb = GetComponent<Rigidbody>();
         leftClick.Enable();
         rightClick.Enable();
@@ -81,36 +86,30 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
     }
     void ProcessForces()
     {
-        rb.maxAngularVelocity = Mathf.Clamp(Mathf.Abs(angularVelocityGearMod * gear), minAngularVelocity , maxAngularVelocity);
-        rb.maxLinearVelocity = Mathf.Clamp(Mathf.Abs(linearVelocityGearMod * gear), 0, maxLinearVelocity);
+        //rb.maxAngularVelocity = Mathf.Clamp(Mathf.Abs(angularVelocityGearMod * gearIndex), minAngularVelocity , maxAngularVelocity);
+        //rb.maxLinearVelocity = Mathf.Clamp(Mathf.Abs(linearVelocityGearMod * gearIndex), 0, maxLinearVelocity);
+
+        rb.maxLinearVelocity = gears[gearIndex].maxLinearVelocity;
+        rb.maxAngularVelocity = gears[gearIndex].maxAngularVelocity;
 
         float speed = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z).magnitude;
 
         if (leftTurn && rightTurn)
         {
-            Vector3 force = new Vector3(0f, 0f, ((1 * gear + (Mathf.Sqrt(gear))) * power));
-            if(speed < maxLinearVelocity)
+            //Vector3 force = new Vector3(0f, 0f, ((1 * gearIndex + (Mathf.Sqrt(gearIndex))) * power));
+            if(speed < gears[gearIndex].maxLinearVelocity)
             {
-                //rb.AddRelativeForce(force);
-                foreach (Wheel w in leftWheels)
-                {
-                    w.Steer(0);
-                    w.Accelerate((1 * gear) * power);
-                    w.UpdatePosition();
-                }
-                foreach (Wheel w in rightWheels)
-                {
-                    w.Steer(0);
-                    w.Accelerate((1 * gear) * power);
-                    w.UpdatePosition();
-                }
+                WheelForce(leftFrontWheel, 0, 1);
+                WheelForce(rightFrontWheel, 0, 1);
+                WheelForce(leftRearWheel, 0, 1);
+                WheelForce(rightRearWheel, 0, 1);
             }
             return;
         }
 
         if(leftTurn && !rightTurn)
         {
-            Vector3 rforce = new Vector3(0f, (1 * gear) * torque, 0f);
+            //Vector3 rforce = new Vector3(0f, (1 * gearIndex) * torque, 0f);
             if (speed > fullTurnSpeedThreshold)
             {
                 //rb.AddRelativeTorque(rforce);
@@ -131,7 +130,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
         }
         else if(rightTurn && !leftTurn)
         {
-            Vector3 rforce = new Vector3(0f, (-1 * gear) * torque, 0f);
+            //Vector3 rforce = new Vector3(0f, (-1 * gearIndex) * torque, 0f);
             if(speed > fullTurnSpeedThreshold)
             {
                 //rb.AddRelativeTorque(rforce);
@@ -152,7 +151,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
         else if(speed > 1 && !leftTurn && !rightTurn)
         {
             rb.AddForce(-transform.forward * 5000);
-            rb.AddForce(-transform.up * 5);
+            //rb.AddForce(-transform.up * 5);
             foreach (Wheel w in leftWheels)
             {
                 w.Steer(0);
@@ -218,7 +217,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
     private void WheelForce(Wheel w, float dir, float force)
     {
         w.Steer(dir);
-        w.Accelerate((force * gear) * power);
+        w.Accelerate((force * gears[gearIndex].powerModifier) * power);
         w.UpdatePosition();
     }
     void ProcessGravity()
@@ -258,13 +257,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
         if(ctx.performed)
         {
             float input = ctx.ReadValue<float>();
-
-            if (input < 0 && gear == 1)
-                gear = -1;
-            else if (input > 0 && gear == -1)
-                gear = 1;
-            else
-                gear = Mathf.Clamp(gear += input, -1, maxGear);
+            gearIndex = Mathf.Clamp(gearIndex += Mathf.RoundToInt(input), 0, maxGear);
         }
     }
     public void Init()

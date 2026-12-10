@@ -35,8 +35,10 @@ public class DebugPanel : MonoBehaviour
 
         if (player1 != null && debugCanvas != null)
         {
-            if(player1.gear > 0)
-                gearText.text = $"Gear: {player1.gear}";
+            int gear = player1.gearIndex - 1;
+
+            if(gear >= 0)
+                gearText.text = $"Gear: {gear + 1}";
             else
                 gearText.text = $"Gear: R";
 
