@@ -1,0 +1,274 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class MainRobotDrivingController : MonoBehaviour, IInit
+{
+    //public Transform gravityTarget;
+    [HideInInspector] public Rigidbody rb;
+
+    public InputAction leftClick;
+    public InputAction rightClick;
+    public InputAction mouseScroll;
+
+    public float gear = 1;
+    public float maxGear = 3f;
+    public float power = 15000f;
+    public float torque = 500f;
+    public float stopForce = 0.5f;
+    public float fullTurnSpeedThreshold = 15f;
+    public float gravity = 9.81f;
+
+    public float angularVelocityGearMod = 1.5f;
+    public float linearVelocityGearMod = 1.25f;
+
+    public float minAngularVelocity = 2f;
+    public float maxAngularVelocity = 3.5f;
+    public float maxLinearVelocity = 45f;
+
+    public bool autoOrient = false;
+    public float autoOrientSpeed = 1f;
+
+    public Wheel[] leftWheels;
+    public Wheel[] rightWheels;
+
+    public Wheel leftFrontWheel;
+    public Wheel rightFrontWheel;
+    public Wheel leftRearWheel;
+    public Wheel rightRearWheel;
+
+    public bool leftTurn = false;
+    public bool rightTurn = false;
+
+
+    private void OnEnable()
+    {
+        leftClick.started += ProcessLeftClickInput;
+        leftClick.canceled += ProcessLeftClickInput;
+
+        rightClick.started += ProcessRightClickInput;
+        rightClick.canceled += ProcessRightClickInput;
+
+        mouseScroll.performed += ProcessGearInput;
+    }
+    private void OnDisable()
+    {
+        leftClick.started -= ProcessLeftClickInput;
+        leftClick.canceled -= ProcessLeftClickInput;
+
+        rightClick.started -= ProcessRightClickInput;
+        rightClick.canceled -= ProcessRightClickInput;
+
+        mouseScroll.performed -= ProcessGearInput;
+    }
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        leftClick.Enable();
+        rightClick.Enable();
+        mouseScroll.Enable();
+    }
+    void Update() 
+    {
+        //Vector3 diff = transform.position - gravityTarget.position;
+        //if(autoOrient)
+        //    AutoOrient(-diff);
+    }
+    void FixedUpdate()
+    {
+        ProcessForces();
+        ProcessGravity();
+    }
+    void ProcessForces()
+    {
+        rb.maxAngularVelocity = Mathf.Clamp(Mathf.Abs(angularVelocityGearMod * gear), minAngularVelocity , maxAngularVelocity);
+        rb.maxLinearVelocity = Mathf.Clamp(Mathf.Abs(linearVelocityGearMod * gear), 0, maxLinearVelocity);
+
+        float speed = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z).magnitude;
+
+        if (leftTurn && rightTurn)
+        {
+            Vector3 force = new Vector3(0f, 0f, ((1 * gear + (Mathf.Sqrt(gear))) * power));
+            if(speed < maxLinearVelocity)
+            {
+                //rb.AddRelativeForce(force);
+                foreach (Wheel w in leftWheels)
+                {
+                    w.Steer(0);
+                    w.Accelerate((1 * gear) * power);
+                    w.UpdatePosition();
+                }
+                foreach (Wheel w in rightWheels)
+                {
+                    w.Steer(0);
+                    w.Accelerate((1 * gear) * power);
+                    w.UpdatePosition();
+                }
+            }
+            return;
+        }
+
+        if(leftTurn && !rightTurn)
+        {
+            Vector3 rforce = new Vector3(0f, (1 * gear) * torque, 0f);
+            if (speed > fullTurnSpeedThreshold)
+            {
+                //rb.AddRelativeTorque(rforce);
+                WheelForce(leftFrontWheel, 1, 1);
+                WheelForce(rightFrontWheel, 1, 1);
+                WheelForce(leftRearWheel, 0, 0);
+                WheelForce(rightRearWheel, 0, 0);
+            }
+            else
+            {
+                //rb.AddRelativeTorque(rforce);
+                WheelForce(leftFrontWheel, 1, 1);
+                WheelForce(rightFrontWheel, -1, -1);
+                WheelForce(leftRearWheel, -1, 1);
+                WheelForce(rightRearWheel, 1, -1);
+            }
+
+        }
+        else if(rightTurn && !leftTurn)
+        {
+            Vector3 rforce = new Vector3(0f, (-1 * gear) * torque, 0f);
+            if(speed > fullTurnSpeedThreshold)
+            {
+                //rb.AddRelativeTorque(rforce);
+                WheelForce(leftFrontWheel, -1, 1);
+                WheelForce(rightFrontWheel, -1, 1);
+                WheelForce(leftRearWheel, 0, 0);
+                WheelForce(rightRearWheel, 0, 0);
+            }
+            else
+            {
+                //rb.AddRelativeTorque(rforce);
+                WheelForce(leftFrontWheel, 1, -1);
+                WheelForce(rightFrontWheel, -1, 1);
+                WheelForce(leftRearWheel, -1, -1);
+                WheelForce(rightRearWheel, 1, 1);
+            }
+        }
+        else if(speed > 1 && !leftTurn && !rightTurn)
+        {
+            rb.AddForce(-transform.forward * 5000);
+            rb.AddForce(-transform.up * 5);
+            foreach (Wheel w in leftWheels)
+            {
+                w.Steer(0);
+                w.Brake();
+                w.UpdatePosition();
+            }
+            foreach (Wheel w in rightWheels)
+            {
+                w.Steer(0);
+                w.Brake();
+                w.UpdatePosition();
+            }
+        }
+        else
+        {
+            foreach (Wheel w in leftWheels)
+            {
+                w.Steer(0);
+                w.Brake();
+                w.UpdatePosition();
+            }
+            foreach (Wheel w in rightWheels)
+            {
+                w.Steer(0);
+                w.Brake();
+                w.UpdatePosition();
+            }
+        }
+        //if(!leftTurn && !rightTurn)
+        //{
+        //    if(speed > 0)
+        //    {
+        //        foreach (Wheel w in leftWheels)
+        //        {
+        //            w.Steer(0);
+        //            w.Brake();
+        //            w.UpdatePosition();
+        //        }
+        //        foreach (Wheel w in rightWheels)
+        //        {
+        //            w.Steer(0);
+        //            w.Brake();
+        //            w.UpdatePosition();
+        //        }
+        //    }
+        //    else
+        //    {
+        //        foreach (Wheel w in leftWheels)
+        //        {
+        //            w.Steer(0);
+        //            w.Brake();
+        //            w.UpdatePosition();
+        //        }
+        //        foreach (Wheel w in rightWheels)
+        //        {
+        //            w.Steer(0);
+        //            w.Brake();
+        //            w.UpdatePosition();
+        //        }
+        //    }
+        //}
+    }
+    private void WheelForce(Wheel w, float dir, float force)
+    {
+        w.Steer(dir);
+        w.Accelerate((force * gear) * power);
+        w.UpdatePosition();
+    }
+    void ProcessGravity()
+    {
+        //Vector3 diff = transform.position - gravityTarget.position;
+        rb.AddForce(Vector3.down * gravity * (rb.mass));
+    }
+    void AutoOrient(Vector3 down)
+    {
+        Quaternion orientationDirection = Quaternion.FromToRotation(-transform.up, down) * transform.rotation;
+        transform.rotation = Quaternion.Slerp(transform.rotation, orientationDirection, autoOrientSpeed * Time.deltaTime);
+    }
+    void ProcessLeftClickInput(InputAction.CallbackContext ctx)
+    {
+        if (ctx.started)
+        {
+            leftTurn = true;
+        }
+        else if(ctx.canceled)
+        {
+            leftTurn = false;
+        }
+    }
+    void ProcessRightClickInput(InputAction.CallbackContext ctx)
+    {
+        if (ctx.started)
+        {
+            rightTurn = true;
+        }
+        else if (ctx.canceled)
+        {
+            rightTurn = false;
+        }
+    }
+    void ProcessGearInput(InputAction.CallbackContext ctx)
+    {
+        if(ctx.performed)
+        {
+            float input = ctx.ReadValue<float>();
+
+            if (input < 0 && gear == 1)
+                gear = -1;
+            else if (input > 0 && gear == -1)
+                gear = 1;
+            else
+                gear = Mathf.Clamp(gear += input, -1, maxGear);
+        }
+    }
+    public void Init()
+    {
+        Debugger.Log(this.name + " initialized");
+    }
+}
