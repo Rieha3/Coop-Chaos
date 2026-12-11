@@ -143,7 +143,6 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
 
             if (speed > fullTurnSpeedThreshold)
             {
-
                 //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, 1, 1);
                 WheelForce(rightFrontWheel, 1, 1);
@@ -153,6 +152,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
             else
             {
                 //rb.AddRelativeTorque(rforce);
+                rb.maxAngularVelocity = gears[gearIndex].maxAngularVelocity / 1.5f;
                 WheelForce(leftFrontWheel, 1, 0.5f);
                 WheelForce(rightFrontWheel, -1, -0.5f);
                 WheelForce(leftRearWheel, -1, 0.5f);
@@ -174,6 +174,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
             else
             {
                 //rb.AddRelativeTorque(rforce);
+                rb.maxAngularVelocity = gears[gearIndex].maxAngularVelocity / 1.5f;
                 WheelForce(leftFrontWheel, 1, -0.5f);
                 WheelForce(rightFrontWheel, -1, 0.5f);
                 WheelForce(leftRearWheel, -1, -0.5f);

@@ -1150,6 +1150,36 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""ZoomLow"",
+                    ""type"": ""Button"",
+                    ""id"": ""0abdc9bf-b368-4015-b053-126b13522d90"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""ZoomMid"",
+                    ""type"": ""Button"",
+                    ""id"": ""49aa8c3b-07af-4e53-98ec-f550f53748d4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""ZoomHigh"",
+                    ""type"": ""Button"",
+                    ""id"": ""867c64d0-9f61-45ba-b51b-75a5c5f4d3be"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -1227,6 +1257,39 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Emote"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4fe4d4b9-5a37-451c-80a7-a061bb744c7d"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""ZoomLow"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c8e9edda-23c7-4956-9317-c4740eae62f3"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""ZoomMid"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f042f02f-ac86-4b41-9b43-3edaa87756b3"",
+                    ""path"": ""<Keyboard>/3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ZoomHigh"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1499,6 +1562,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_RobotDriver_ChangeGear = m_RobotDriver.FindAction("ChangeGear", throwIfNotFound: true);
         m_RobotDriver_ReadyDrone = m_RobotDriver.FindAction("ReadyDrone", throwIfNotFound: true);
         m_RobotDriver_Emote = m_RobotDriver.FindAction("Emote", throwIfNotFound: true);
+        m_RobotDriver_ZoomLow = m_RobotDriver.FindAction("ZoomLow", throwIfNotFound: true);
+        m_RobotDriver_ZoomMid = m_RobotDriver.FindAction("ZoomMid", throwIfNotFound: true);
+        m_RobotDriver_ZoomHigh = m_RobotDriver.FindAction("ZoomHigh", throwIfNotFound: true);
         // RobotOperator
         m_RobotOperator = asset.FindActionMap("RobotOperator", throwIfNotFound: true);
         m_RobotOperator_MoveCrane = m_RobotOperator.FindAction("MoveCrane", throwIfNotFound: true);
@@ -1979,6 +2045,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_RobotDriver_ChangeGear;
     private readonly InputAction m_RobotDriver_ReadyDrone;
     private readonly InputAction m_RobotDriver_Emote;
+    private readonly InputAction m_RobotDriver_ZoomLow;
+    private readonly InputAction m_RobotDriver_ZoomMid;
+    private readonly InputAction m_RobotDriver_ZoomHigh;
     /// <summary>
     /// Provides access to input actions defined in input action map "RobotDriver".
     /// </summary>
@@ -2010,6 +2079,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "RobotDriver/Emote".
         /// </summary>
         public InputAction @Emote => m_Wrapper.m_RobotDriver_Emote;
+        /// <summary>
+        /// Provides access to the underlying input action "RobotDriver/ZoomLow".
+        /// </summary>
+        public InputAction @ZoomLow => m_Wrapper.m_RobotDriver_ZoomLow;
+        /// <summary>
+        /// Provides access to the underlying input action "RobotDriver/ZoomMid".
+        /// </summary>
+        public InputAction @ZoomMid => m_Wrapper.m_RobotDriver_ZoomMid;
+        /// <summary>
+        /// Provides access to the underlying input action "RobotDriver/ZoomHigh".
+        /// </summary>
+        public InputAction @ZoomHigh => m_Wrapper.m_RobotDriver_ZoomHigh;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -2051,6 +2132,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Emote.started += instance.OnEmote;
             @Emote.performed += instance.OnEmote;
             @Emote.canceled += instance.OnEmote;
+            @ZoomLow.started += instance.OnZoomLow;
+            @ZoomLow.performed += instance.OnZoomLow;
+            @ZoomLow.canceled += instance.OnZoomLow;
+            @ZoomMid.started += instance.OnZoomMid;
+            @ZoomMid.performed += instance.OnZoomMid;
+            @ZoomMid.canceled += instance.OnZoomMid;
+            @ZoomHigh.started += instance.OnZoomHigh;
+            @ZoomHigh.performed += instance.OnZoomHigh;
+            @ZoomHigh.canceled += instance.OnZoomHigh;
         }
 
         /// <summary>
@@ -2077,6 +2167,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Emote.started -= instance.OnEmote;
             @Emote.performed -= instance.OnEmote;
             @Emote.canceled -= instance.OnEmote;
+            @ZoomLow.started -= instance.OnZoomLow;
+            @ZoomLow.performed -= instance.OnZoomLow;
+            @ZoomLow.canceled -= instance.OnZoomLow;
+            @ZoomMid.started -= instance.OnZoomMid;
+            @ZoomMid.performed -= instance.OnZoomMid;
+            @ZoomMid.canceled -= instance.OnZoomMid;
+            @ZoomHigh.started -= instance.OnZoomHigh;
+            @ZoomHigh.performed -= instance.OnZoomHigh;
+            @ZoomHigh.canceled -= instance.OnZoomHigh;
         }
 
         /// <summary>
@@ -2676,6 +2775,27 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnEmote(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ZoomLow" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnZoomLow(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ZoomMid" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnZoomMid(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "ZoomHigh" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnZoomHigh(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "RobotOperator" which allows adding and removing callbacks.

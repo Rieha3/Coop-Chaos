@@ -55,13 +55,13 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.8
     m_AsymptoteValue: 0.5
-    m_Stiffness: 2
+    m_Stiffness: 3
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 2
+    m_Stiffness: 3
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -401,13 +401,13 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.8
     m_AsymptoteValue: 0.5
-    m_Stiffness: 2
+    m_Stiffness: 3
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 2
+    m_Stiffness: 3
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -472,13 +472,13 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.8
     m_AsymptoteValue: 0.5
-    m_Stiffness: 2
+    m_Stiffness: 3
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 2
+    m_Stiffness: 3
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -539,7 +539,7 @@ Rigidbody:
   m_Mass: 500
   m_LinearDamping: 0.2
   m_AngularDamping: 0.55
-  m_CenterOfMass: {x: 0, y: -0.5, z: -0.2}
+  m_CenterOfMass: {x: 0, y: -0.5, z: -0.3}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
   m_IncludeLayers:
@@ -717,21 +717,21 @@ MonoBehaviour:
   autoOrientSpeed: 0
   gears:
   - gear: -1
-    powerModifier: -1.25
-    maxAngularVelocity: 1.5
+    powerModifier: -2
+    maxAngularVelocity: 2.25
     maxLinearVelocity: 15
   - gear: 1
-    powerModifier: 1.25
-    maxAngularVelocity: 1.5
+    powerModifier: 2
+    maxAngularVelocity: 2.25
     maxLinearVelocity: 15
   - gear: 2
-    powerModifier: 1
+    powerModifier: 1.5
     maxAngularVelocity: 2
     maxLinearVelocity: 20
   - gear: 3
     powerModifier: 1
-    maxAngularVelocity: 2.5
-    maxLinearVelocity: 30
+    maxAngularVelocity: 1.75
+    maxLinearVelocity: 25
   leftWheels:
   - {fileID: 70199177852160179}
   - {fileID: 4262548627039898501}
@@ -1029,6 +1029,18 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 5a17261d-b7db-4822-b14f-2f50f177c831
     m_ActionName: 'RobotOperator/ReadyDrone[/Keyboard/f]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 0abdc9bf-b368-4015-b053-126b13522d90
+    m_ActionName: 'RobotDriver/ZoomLow[/Keyboard/1]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 49aa8c3b-07af-4e53-98ec-f550f53748d4
+    m_ActionName: 'RobotDriver/ZoomMid[/Keyboard/2]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 867c64d0-9f61-45ba-b51b-75a5c5f4d3be
+    m_ActionName: 'RobotDriver/ZoomHigh[/Keyboard/3]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: 
@@ -1367,13 +1379,13 @@ WheelCollider:
     m_ExtremumValue: 1
     m_AsymptoteSlip: 0.8
     m_AsymptoteValue: 0.5
-    m_Stiffness: 2
+    m_Stiffness: 3
   m_SidewaysFriction:
     m_ExtremumSlip: 0.2
     m_ExtremumValue: 1
     m_AsymptoteSlip: 1
     m_AsymptoteValue: 0.75
-    m_Stiffness: 2
+    m_Stiffness: 3
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

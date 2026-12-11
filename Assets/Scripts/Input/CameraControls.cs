@@ -13,11 +13,13 @@ public class CameraControls : MonoBehaviour
 {
     [SerializeField] private CinemachineFollowZoom followZoom;
     [SerializeField] private CinemachineCamera cinemachineCamera;
+    [SerializeField] private InputActionAsset inputActions;
 
-    public InputAction zoomLowInput;
-    public InputAction zoomMedInput;
-    public InputAction zoomHighInput;
+    public InputActionMap robotDriverActionMap;
 
+    private InputAction zoomLowInput;
+    private InputAction zoomMedInput;
+    private InputAction zoomHighInput;
 
     public float zoomLow;
     public float zoomMed;
@@ -37,12 +39,16 @@ public class CameraControls : MonoBehaviour
         zoomMedInput.performed  -= SetZoomMed;
         zoomHighInput.performed -= SetZoomHigh;
     }
+    private void Awake()
+    {
+        robotDriverActionMap = inputActions.FindActionMap("RobotDriver");
+
+        zoomLowInput  = robotDriverActionMap.FindAction("ZoomLow");
+        zoomMedInput  = robotDriverActionMap.FindAction("ZoomMid");
+        zoomHighInput = robotDriverActionMap.FindAction("ZoomHigh");
+    }
     private void Start()
     {
-        zoomLowInput.Enable();
-        zoomMedInput.Enable();
-        zoomHighInput.Enable();
-
         cinemachineCamera.Follow = FindAnyObjectByType<MainRobotInput>().transform;
         followZoom.FovRange = new Vector2(zoomMed, zoomMed);
         zoomLevel = ZoomLevel.Med;
