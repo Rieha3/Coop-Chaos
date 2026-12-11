@@ -41,6 +41,10 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
     public Wheel rightRearWheel;
 
 
+    [SerializeField] private TrackAnimation leftTrackAnim;
+    [SerializeField] private TrackAnimation rightTrackAnim;
+
+
     public bool readyToChange = false;
     public bool leftTurn = false;
     public bool rightTurn = false;
@@ -122,8 +126,8 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
 
         if (leftTurn && rightTurn)
         {
-            //Vector3 force = new Vector3(0f, 0f, ((1 * gearIndex + (Mathf.Sqrt(gearIndex))) * power));
-            if(speed < gears[gearIndex].maxLinearVelocity)
+            AnimateTracks(1, 1, gears[gearIndex].gear);
+            if (speed < gears[gearIndex].maxLinearVelocity)
             {
                 WheelForce(leftFrontWheel, 0, 1);
                 WheelForce(rightFrontWheel, 0, 1);
@@ -135,9 +139,11 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
 
         if(leftTurn && !rightTurn)
         {
-            //Vector3 rforce = new Vector3(0f, (1 * gearIndex) * torque, 0f);
+            AnimateTracks(1, -1, gears[gearIndex].gear);
+
             if (speed > fullTurnSpeedThreshold)
             {
+
                 //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, 1, 1);
                 WheelForce(rightFrontWheel, 1, 1);
@@ -147,17 +153,17 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
             else
             {
                 //rb.AddRelativeTorque(rforce);
-                WheelForce(leftFrontWheel, 1, 0.75f);
-                WheelForce(rightFrontWheel, -1, -0.75f);
-                WheelForce(leftRearWheel, -1, 0.75f);
-                WheelForce(rightRearWheel, 1, -0.75f);
+                WheelForce(leftFrontWheel, 1, 0.5f);
+                WheelForce(rightFrontWheel, -1, -0.5f);
+                WheelForce(leftRearWheel, -1, 0.5f);
+                WheelForce(rightRearWheel, 1, -0.5f);
             }
 
         }
         else if(rightTurn && !leftTurn)
         {
-            //Vector3 rforce = new Vector3(0f, (-1 * gearIndex) * torque, 0f);
-            if(speed > fullTurnSpeedThreshold)
+            AnimateTracks(-1, 1, gears[gearIndex].gear);
+            if (speed > fullTurnSpeedThreshold)
             {
                 //rb.AddRelativeTorque(rforce);
                 WheelForce(leftFrontWheel, -1, 1);
@@ -168,42 +174,43 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
             else
             {
                 //rb.AddRelativeTorque(rforce);
-                WheelForce(leftFrontWheel, 1, -0.75f);
-                WheelForce(rightFrontWheel, -1, 0.75f);
-                WheelForce(leftRearWheel, -1, -0.75f);
-                WheelForce(rightRearWheel, 1, 0.75f);
+                WheelForce(leftFrontWheel, 1, -0.5f);
+                WheelForce(rightFrontWheel, -1, 0.5f);
+                WheelForce(leftRearWheel, -1, -0.5f);
+                WheelForce(rightRearWheel, 1, 0.5f);
             }
         }
         else if(speed > 1 && !leftTurn && !rightTurn)
         {
             rb.AddForce(-transform.forward * 5000);
-            //rb.AddForce(-transform.up * 5);
+            AnimateTracks(1, 1, gears[gearIndex].gear);
             foreach (Wheel w in leftWheels)
             {
                 w.Steer(0);
                 w.Brake();
-                w.UpdatePosition();
+                w.UpdatePosition(false);
             }
             foreach (Wheel w in rightWheels)
             {
                 w.Steer(0);
                 w.Brake();
-                w.UpdatePosition();
+                w.UpdatePosition(false);
             }
         }
         else
         {
+            AnimateTracks(0, 0, 0);
             foreach (Wheel w in leftWheels)
             {
                 w.Steer(0);
                 w.Brake();
-                w.UpdatePosition();
+                w.UpdatePosition(false);
             }
             foreach (Wheel w in rightWheels)
             {
                 w.Steer(0);
                 w.Brake();
-                w.UpdatePosition();
+                w.UpdatePosition(false);
             }
         }
         //if(!leftTurn && !rightTurn)
@@ -244,7 +251,7 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
     {
         w.Steer(dir);
         w.Accelerate((force * gears[gearIndex].powerModifier) * power);
-        w.UpdatePosition();
+        w.UpdatePosition(false);
     }
     void ProcessGravity()
     {
@@ -277,6 +284,11 @@ public class MainRobotDrivingController : MonoBehaviour, IInit
         {
             rightTurn = false;
         }
+    }
+    private void AnimateTracks(float leftDir,  float rightDir, float gearMod)
+    {
+        leftTrackAnim.direction = leftDir * gearMod;
+        rightTrackAnim.direction = rightDir * gearMod;
     }
     void ProcessGearInput(InputAction.CallbackContext ctx)
     {

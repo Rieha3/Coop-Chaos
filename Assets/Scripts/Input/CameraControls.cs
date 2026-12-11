@@ -12,6 +12,7 @@ public enum ZoomLevel
 public class CameraControls : MonoBehaviour
 {
     [SerializeField] private CinemachineFollowZoom followZoom;
+    [SerializeField] private CinemachineCamera cinemachineCamera;
 
     public InputAction zoomLowInput;
     public InputAction zoomMedInput;
@@ -42,6 +43,7 @@ public class CameraControls : MonoBehaviour
         zoomMedInput.Enable();
         zoomHighInput.Enable();
 
+        cinemachineCamera.Follow = FindAnyObjectByType<MainRobotInput>().transform;
         followZoom.FovRange = new Vector2(zoomMed, zoomMed);
         zoomLevel = ZoomLevel.Med;
     }

@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class MainRobotInput : MonoBehaviour
 {
     [SerializeField] private InputActionAsset inputActions;
     [SerializeField] private InputActionMap driverMap;
     [SerializeField] private InputActionMap operatorMap;
+
+    [SerializeField] private Magnet magnet;
 
     public bool driverReadyToChange = false;
     public bool operatorReadyToChange = false;
@@ -21,12 +24,11 @@ public class MainRobotInput : MonoBehaviour
         driverMap = inputActions.FindActionMap("RobotDriver");
         operatorMap = inputActions.FindActionMap("RobotOperator");
 
+        //magnet = FindAnyObjectByType<Magnet>();
+
         driverMap.Enable();
         operatorMap.Enable();
-    }
-    private void Update()
-    {
-        
+
     }
 
     public void SetPlayerControlMaps(EPlayer player)
@@ -41,6 +43,13 @@ public class MainRobotInput : MonoBehaviour
                 driverMap.Disable();
                 operatorMap.Enable();
                 break;
+        }
+    }
+    public void OperatorInteract(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed)
+        {
+
         }
     }
 
