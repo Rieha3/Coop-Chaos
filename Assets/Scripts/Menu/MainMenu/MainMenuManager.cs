@@ -1,17 +1,19 @@
 // =====================================================================
-// MainMenu.cs – Co-op Chaos
-// Päävalikon toiminta. Lisää tämä skripti MainMenuCanvas-objektiin
-// ja raahaa kentät Inspectorissa.
+// MainMenuManager.cs – Co-op Chaos
+// Päävalikon "pomo": vastaa koko valikon yhteisistä asioista.
+// Lisää tämä skripti MainMenuCanvas-objektiin ja raahaa kentät Inspectorissa.
 //
 // Nyt: näyttää oikeassa yläkulmassa kirjautuneen pelaajan nimen
-// ("Logged in as HAPSU"). Myöhemmin tähän lisätään valikkonapit
-// ja Log out -varmistusikkuna.
+// ("Logged in as HAPSU").
+// Myöhemmin: paneelien vaihto (MAIN, PLAY, HIGH SCORES...) ja Log out.
+// Paneelien omat toiminnot tehdään omiin skripteihinsä
+// (esim. AccountPanel.cs), jotta tämä tiedosto pysyy pienenä.
 // =====================================================================
 
 using UnityEngine;
 using TMPro;
 
-public class MainMenu : MonoBehaviour
+public class MainMenuManager : MonoBehaviour
 {
     [Header("Logged in as -teksti")]
     public TMP_Text loggedInText;
@@ -40,7 +42,7 @@ public class MainMenu : MonoBehaviour
         if (manager == null || !manager.IsLoggedIn || string.IsNullOrEmpty(manager.Username))
         {
             loggedInText.text = "Not logged in";
-            Debug.LogWarning("[MainMenu] Kukaan ei ole kirjautunut. Käynnistä peli LoginScenestä.");
+            Debug.LogWarning("[MainMenuManager] Kukaan ei ole kirjautunut. Käynnistä peli LoginScenestä.");
             return;
         }
 
