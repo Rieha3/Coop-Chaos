@@ -1,6 +1,6 @@
 // =====================================================================
 // PlayModeTabs.cs – Co-op Chaos
-// PLAY-sivun välilehdet: LOCAL CO-OP (oranssi) ja ONLINE CO-OP (syaani).
+// PLAY-sivun välilehdet: LOCAL CO-OP (pinkki, P1) ja ONLINE CO-OP (syaani, P2).
 // Lisää tämä skripti PlayPanel-prefabin juureen ja raahaa kentät Inspectorissa.
 //
 // Kun välilehti valitaan (klikkaus tai Enter):
@@ -28,8 +28,14 @@ public class PlayModeTabs : MonoBehaviour
     public GameObject onlineContent;
 
     [Header("Värit")]
-    public Color localColor = new Color32(0xFF, 0xB0, 0x00, 255);   // #FFB000 (P1)
+    public Color localColor = new Color32(0xFF, 0x2F, 0xB3, 255);   // #FF2FB3 (P1, päävalikon pinkki)
     public Color onlineColor = new Color32(0x00, 0xE5, 0xFF, 255);  // #00E5FF (P2)
+
+    [Header("Komeetan värit välilehdissä")]
+    [Tooltip("Komeetta Local-välilehden ympärillä. Ei saa olla sama kuin Local Color, muuten ei erotu.")]
+    public Color localCometColor = Color.white;
+    [Tooltip("Komeetta Online-välilehden ympärillä.")]
+    public Color onlineCometColor = new Color32(0xFF, 0x2F, 0xB3, 255);
 
     [Header("Värin mukana vaihtuvat (valinnainen)")]
     [Tooltip("Paneeli, jonka reunus vaihtaa väriä.")]
@@ -64,8 +70,8 @@ public class PlayModeTabs : MonoBehaviour
         if (localContent != null) localContent.SetActive(local);
         if (onlineContent != null) onlineContent.SetActive(!local);
 
-        StyleTab(localTab, localColor, local);
-        StyleTab(onlineTab, onlineColor, !local);
+        StyleTab(localTab, localColor, localCometColor, local);
+        StyleTab(onlineTab, onlineColor, onlineCometColor, !local);
 
         Color active = local ? localColor : onlineColor;
 
@@ -80,7 +86,7 @@ public class PlayModeTabs : MonoBehaviour
     }
 
     // Valittu välilehti = täytetty, toinen = reunus-tyyli, kumpikin omalla värillään
-    private static void StyleTab(Button tab, Color color, bool selected)
+    private static void StyleTab(Button tab, Color color, Color comet, bool selected)
     {
         if (tab == null) return;
 
@@ -89,6 +95,8 @@ public class PlayModeTabs : MonoBehaviour
 
         style.accentColor = color;
         style.style = selected ? MenuButtonStyle.Style.Filled : MenuButtonStyle.Style.Outline;
+        style.overrideCometColor = true;
+        style.cometColor = comet;
         style.Apply(false);
     }
 }
