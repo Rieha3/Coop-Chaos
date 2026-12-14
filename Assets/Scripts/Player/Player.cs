@@ -1,5 +1,3 @@
-using Assets.Scripts.Debug;
-using Assets.Scripts.Events;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

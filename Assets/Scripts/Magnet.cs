@@ -4,6 +4,12 @@ using UnityEngine;
 public class Magnet : MonoBehaviour
 {
     public ContactFilter2D contactFilter;
+
+    public Color emissionColor;
+    public float emissionIntensity = 2f;
+    private Renderer renderer;
+    private Material material;
+
     public float magnetPullStrength = 20f;
     public float magnetPullRadius = 20f;
     public bool shouldDeactivatePulledObj = false;
@@ -23,6 +29,11 @@ public class Magnet : MonoBehaviour
     private void Awake()
     {
         body = GetComponent<Rigidbody>();
+        renderer = transform.GetComponent<Renderer>();
+        material = renderer.material;
+        emissionColor = material.GetColor("_EmissionColor");
+
+
     }
 
     private void FixedUpdate()
@@ -61,6 +72,8 @@ public class Magnet : MonoBehaviour
         isOn = on;
         if (!isOn)
             ReleaseAll();
+
+        ToggleEmission();
     }
 
     private void OnDisable()
@@ -84,5 +97,32 @@ public class Magnet : MonoBehaviour
     {
         Gizmos.color = isOn ? Color.purple : Color.gray;
         Gizmos.DrawWireSphere(transform.position, magnetPullRadius);
+    }
+
+    private void ToggleEmission()
+    {
+        if (IsOn)
+        {
+            material.EnableKeyword("_EMISSION");
+            material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+
+            material.SetColor("_EmissionColor", emissionColor * emissionIntensity);
+            RendererExtensions.UpdateGIMaterials(renderer);
+
+            DynamicGI.SetEmissive(renderer, emissionColor * emissionIntensity);
+            DynamicGI.UpdateEnvironment();
+        }
+        else if (!IsOn)
+        {
+
+            material.DisableKeyword("_EMISSION");
+            material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+
+            material.SetColor("_EmissionColor", Color.black);
+            RendererExtensions.UpdateGIMaterials(renderer);
+
+            DynamicGI.SetEmissive(renderer, Color.black);
+            DynamicGI.UpdateEnvironment();
+        }
     }
 }
