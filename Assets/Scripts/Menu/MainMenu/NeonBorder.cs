@@ -137,6 +137,15 @@ public class NeonBorder : MaskableGraphic
         UpdateTextColor();
     }
 
+    // Kun napin perusväri vaihtuu kesken pelin (esim. välilehti valitaan),
+    // MenuButtonStyle kertoo uuden värin tällä, jotta teksti palaa oikeaan väriin.
+    public void SetNormalTextColor(Color c)
+    {
+        normalTextColor = c;
+        lastTextMix = -1f;
+        UpdateTextColor();
+    }
+
     // Liukuu tekstin normaalivärin ja korostusvärin välillä samassa tahdissa kuin komeetta
     private void UpdateTextColor()
     {

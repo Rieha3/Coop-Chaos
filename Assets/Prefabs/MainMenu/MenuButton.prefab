@@ -232,6 +232,7 @@ GameObject:
   - component: {fileID: 2123908677720876537}
   - component: {fileID: 8976922176054493329}
   - component: {fileID: 1781822379641959168}
+  - component: {fileID: 5529338193325523856}
   m_Layer: 5
   m_Name: MenuButton
   m_TagString: Untagged
@@ -391,3 +392,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3fc12031d5ee1e469add07e3ea3f8e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButtonHover
+--- !u!114 &5529338193325523856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9123590254989631103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28b1c7ffed13f548b0f405d218cca5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButtonStyle
+  style: 0
+  accentColor: {r: 1, g: 0.6901961, b: 0, a: 1}
+  darkColor: {r: 0.043137256, g: 0.007843138, b: 0.09803922, a: 1}
+  filledTextColor: {r: 0.101960786, g: 0.043137256, b: 0.18039216, a: 1}
+  overrideCometColor: 0
+  cometColor: {r: 1, g: 1, b: 1, a: 1}
