@@ -1745,6 +1745,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 6002739549386453254, guid: 7a5358108a6ba6a409c4cb40f7a7f49d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6461672115630862534, guid: 7a5358108a6ba6a409c4cb40f7a7f49d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
