@@ -1,8 +1,8 @@
-# HeadTracking – AnnaTekoTolkulleReadMe
+# HeadTracking – tekninen dokumentaatio
 
-**Dokumenttiversio 1.0 | 30.12.2026 | Kehittäjä: Timo**
+**Dokumenttiversio 1.1 | 31.12.2026 | Kehittäjä: Timo**
 
-Tämä on tekoälylle ja kehittäjälle tarkoitettu tekninen perehdytys uudelleenkäytettävään Unity HeadTracking -moduuliin. Tilanne: toimiva Windows Editor -prototyyppi, prefab testattu toisessa scenessä samassa projektissa. UnityPackage-siirtoa toiseen projektiin ei vielä ole testattu. Älä tulkitse dokumenttiversiota julkaistun paketin versioksi.
+Tämä on uudelleenkäytettävän Unity HeadTracking -moduulin tekninen dokumentaatio kehittäjille. Paketti v1.0.0 on testattu Windows Editorissa kolmessa projektissa. Käytännön käyttöönotto-ohje: [UserGuide.md](UserGuide.md). Dokumenttiversio ei ole pakettiversio.
 
 ## 1. Tarkoitus ja rajaus
 
@@ -20,11 +20,13 @@ Assets/HeadTracking/
   Prefabs/HeadTracking.prefab
   Scenes/HeadTrackingDemo.unity
   Scenes/HeadTrackingPrefabTest.unity
-  Documentation/AnnaTekoTolkulleReadMe.md
+  Documentation/README.md
+  Documentation/UserGuide.md
+  Documentation/ThirdPartyNotices.md
 Packages/com.github.homuler.mediapipe/
 ```
 
-Kehitysprojekti: `C:\UnityProjects\MediaPipeTesting`. ContextExporter on kehitystyökalu, ei moduulin runtime-riippuvuus. ThirdPartyNotices.md on suunniteltu, ei vielä vahvistettu luoduksi.
+Kehitysprojekti: `C:\UnityProjects\MediaPipeTesting`. ContextExporter on kehitystyökalu, ei moduulin runtime-riippuvuus. ThirdPartyNotices.md on luotu; alkuperäiset MediaPipe-lisenssit ja notices-tiedostot säilytetään erillisessä riippuvuudessa.
 
 ```text
 WebCamTexture -> HeadTrackingRunner -> MediaPipe FaceLandmarker
@@ -114,7 +116,7 @@ Näyttää Runnerin WebCamTexturen RawImagessa. Korjaa UV-peilauksen ja kuvan ro
 
 ## 5. Inspector-asetukset
 
-Arvot perustuvat 30.12.2026 ContextExporter-exportteihin scene-instansseista ja lopullisiin scripteihin. Prefab-assetin mahdolliset override-erot tarkistettava erikseen. Runtime-kenttiä ei säädetä käsin.
+Arvot perustuvat 30.12.2026 ContextExporter-exportteihin scene-instansseista ja lopullisiin scripteihin. Prefab-assetin oletukset asetettiin ennen paketointia; scene override -arvot voivat poiketa niistä. Runtime-kenttiä ei säädetä käsin.
 
 ### Runner
 
@@ -124,7 +126,7 @@ Arvot perustuvat 30.12.2026 ContextExporter-exportteihin scene-instansseista ja 
 | cameraIndex | 0 | valitse laitteen mukaan |
 | cameraWidth / Height | 640 / 480 | pyydetty resoluutio |
 | cameraFPS | 30 | pyydetty kamerataajuus |
-| maxTrackingFPS | 60 | 30 oletukseksi (scriptissä 30); 60 kokeiltavissa; 0 rajaton |
+| maxTrackingFPS | 60 | 30 paketoitu oletus; 60 kokeiltavissa; 0 rajaton |
 | useAsyncReadback | true | pidä päällä, jos tuettu |
 | headTrackingController | HeadTracking | saman juuren Controller |
 
@@ -166,15 +168,15 @@ Liikerajat Unity-yksiköissä, kulmaraja asteina per akseli. headTrackingControl
 
 ### Hierarchy ja debug
 
-Exportissa HeadTracking root position (5,0,4), rotation (0,0,0), scale (2,2,2). Suositus uudelle prefabille position (0,0,0), rotation (0,0,0), scale (1,1,1), mutta muutosta ei vielä tehty/testattu. Tarkista Canvasin toiminta muutoksen jälkeen. DebugCanvas Screen Space Overlay, sort order 100, CanvasScaler Constant Pixel Size, scale factor 1. WebcamPreview anchor min/max ja pivot (1,1), anchored position (-20,-20), size (320,240). Raycast Target tarkoituksella pois (alkuperäinen asetusohje; varmista Inspectorista). DebugView mirrorHorizontally=true. DebugCanvas ja Runner olivat exportissa aktiivisia.
+Exportissa HeadTracking root position (5,0,4), rotation (0,0,0), scale (2,2,2). Paketoitu prefab normalisoitiin: position (0,0,0), rotation (0,0,0), scale (1,1,1). Siirrettävyystestissä preview toimi. DebugCanvas Screen Space Overlay, sort order 100, CanvasScaler Constant Pixel Size, scale factor 1. WebcamPreview anchor min/max ja pivot (1,1), anchored position (-20,-20), size (320,240). Raycast Target tarkoituksella pois (alkuperäinen asetusohje; varmista Inspectorista). DebugView mirrorHorizontally=true. DebugCanvas ja Runner olivat exportissa aktiivisia.
 
 Testikamera position (0,1,-10), rotation (0,0,0), scale (1,1,1), Perspective FOV 60, near 0.3, far 1000. Nämä eivät ole moduulin pakollisia kamera-asetuksia.
 
-## 6. Asennus toiseen projektiin (suunniteltu, ei vielä varmennettu)
+## 6. Asennus toiseen projektiin (testattu Windows Editorissa)
 
 1. Varmista kohdeprojektin Unity-versio, versionhallinnan puhdas tila ja varmuuskopio. Käytä omaa branchia/testisceneä.
-2. Asenna yhteensopiva MediaPipe 0.16.3 natiivikirjastoineen ja malliresursseineen. Nykyinen toimiva asennus on embedded package. Suunnitelma on siirtää tarvittava paketti erikseen, säilyttäen .meta-tiedostot. Tarkkaa minimaalista tiedostojoukkoa ei ole vielä varmennettu. Älä kopioi koko Packages-manifestia kohdeprojektin päälle.
-3. Tuo tuleva HeadTracking UnityPackage tai Assets/HeadTracking-kansio .meta-tiedostoineen. Älä tuo tarpeettomia MediaPipe Samples/Tutorial -scenejä. UnityPackage ei automaattisesti takaa embedded package -riippuvuuden mukanaoloa. Tarkista GUID-viittaukset ja Console.
+2. Asenna yhteensopiva MediaPipe 0.16.3 natiivikirjastoineen ja malliresursseineen. Nykyinen toimiva asennus on embedded package. Kopioi koko `com.github.homuler.mediapipe`-kansio kohdeprojektin Packages-kansioon Unityn ollessa suljettuna, säilyttäen .meta-tiedostot. Tämä menettely on testattu. Tarkkaa minimaalista tiedostojoukkoa ei ole vielä varmennettu. Älä kopioi koko Packages-manifestia kohdeprojektin päälle.
+3. Tuo HeadTracking_Reusable_v1.0.0.unitypackage tai Assets/HeadTracking-kansio .meta-tiedostoineen. Älä tuo tarpeettomia MediaPipe Samples/Tutorial -scenejä. UnityPackage ei automaattisesti takaa embedded package -riippuvuuden mukanaoloa. Tarkista GUID-viittaukset ja Console.
 4. Raahaa HeadTracking.prefab testisceneen. Tarkista model-, Controller- ja DebugView-viittaukset. Vain yksi aktiivinen kameran omistava Runner.
 5. Lisää HeadPerspectiveController kohdekameraan ja aseta Controller-viittaus. Poista käytöstä kilpailevat kameraohjaimet ja webcam-testerit. Älä Apply Overrides jaettuihin projektiprefabeihin ilman lupaa.
 6. Tarkista kameraindeksi, aseta suositeltu 30 FPS, käynnistä Play ja katso suoraan kameraan automaattikalibroinnin aikana. Tarvittaessa Controllerin context menu -> Calibrate Head Position.
@@ -185,13 +187,13 @@ Testikamera position (0,1,-10), rotation (0,0,0), scale (1,1,1), Perspective FOV
 
 Käyttäjän suorittamat Editor-testit Windowsissa: kuusi liike-/rotaatioakselia, automaatti- ja manuaalikalibrointi, dead zone ja smoothing, async-readback (nykiminen väheni), lyhyen katkoksen asennon pito, pitkä katkos ja pehmeä palautuminen, suurten hyppyjen suodatus (nykiminen väheni), kameran preview. Runnerin disable/enable toistettu kolmesti, kamera sammuu ja käynnistyy, perspektiivi palautuu, Play-modesta poistuminen sammuttaa kameran. Virheellinen kameraindeksi ja fyysisen kameran irrottaminen eivät aiheuttaneet erroria; OBS Virtual Camera saattoi edelleen olla saatavilla, joten täysin kameraton tilanne ei ole varmistettu.
 
-Prefab-testiscene luotiin Basic URP -pohjasta. Kaikki 7/7: ei erroreita, automaattinen kamera, preview, kalibrointi, perspektiivi, katkosten hallinta, kameran sammutus. Testiobjektit NearCube (-2,0,0) scale 1, MiddleCube (0,0,4) scale 2, FarCube (3,0,10) scale 3. Riippumattomuus alkuperäisestä scenestä varmistettu, ei vielä toisesta projektista.
+Prefab-testiscene luotiin Basic URP -pohjasta. Kaikki 7/7: ei erroreita, automaattinen kamera, preview, kalibrointi, perspektiivi, katkosten hallinta, kameran sammutus. Testiobjektit NearCube (-2,0,0) scale 1, MiddleCube (0,0,4) scale 2, FarCube (3,0,10) scale 3. Riippumattomuus alkuperäisestä scenestä ja projektista varmistettu.
 
 Suorituskyky: alkuperäisessä MediaPipe-samplessa havaittiin 85–90 detected callbackia/s ilman rajaa; 30 FPS koettiin riittävän sulavaksi, pienempi taajuus nykiväksi. Tämä ei ole lopullisen Runnerin mitattu suorituskyky. Async-kopiointi vähensi lopullisen Runnerin nykimistä käyttäjän havainnon mukaan. CPU-kuormaa, viivettä ja muistinkulutusta ei ole kontrolloidusti mitattu. Ei väitettä tietystä suorituskykyparannusprosentista.
 
 ## 8. Vianetsintä ja kehityshistoria
 
-Tarkista ensin testitilanne: Game-näkymän fokus, Play-mode, Inspectorin lukitus, oikea objekti/scripti, viittaukset ja ohjeiden oikeellisuus. MediaPipeTestingissä Run In Background asetettiin päälle, koska fokus pois Unitystä pysäytti kuvavirran. Älä muuta kohdeprojektin globaaleja asetuksia automaattisesti.
+Pidä vain yksi Unity-projekti auki kerrallaan, erityisesti moninäyttöympäristössä. Varmista projektin nimi ja scene ennen muutoksia. Tarkista ensin testitilanne: Game-näkymän fokus, Play-mode, Inspectorin lukitus, oikea objekti/scripti, viittaukset ja ohjeiden oikeellisuus. MediaPipeTestingissä Run In Background asetettiin päälle, koska fokus pois Unitystä pysäytti kuvavirran. Älä muuta kohdeprojektin globaaleja asetuksia automaattisesti.
 
 - Ei kuvaa: tarkista kameran LED, devices-lista, cameraIndex, käyttöoikeudet ja muut kameraa käyttävät ohjelmat. IsInitialized ja IsWebcamRunning ovat eri tiloja.
 - Ei liikettä: tarkista Submitted Frames, IsTracking, IsCalibrated, Controller-viittaus ja kameran LateUpdate-ohjain. Älä klikkaa runtime-statuskenttiä käsin.
@@ -210,16 +212,46 @@ Tarkista ensin testitilanne: Game-näkymän fokus, Play-mode, Inspectorin lukitu
 - Controller ei nollaa kaikkea sisäistä tilaansa Runnerin disable/enable-vaihdossa; uudelleenkalibrointi tarvittaessa. Tarkista mahdollinen automaattinen reset tulevissa käyttötapauksissa.
 - Image/Packet-omistajuus DetectAsync-kutsun jälkeen ja pitkäkestoisen käytön resurssit kannattaa tarkistaa MediaPipe-version lähdekoodista ennen tuotantojulkaisua. Nykyinen using var image toimii suoritetuissa testeissä; ei todettua virhettä.
 - Async-fallbackin pakotettua virhepolkua ja kaikkia kamerattomia tilanteita ei ole erikseen testattu.
-- Prefabin asset-oletukset, FPS 30 ja juuren normalisointi, lisenssit, minimaalinen riippuvuuspaketti sekä projektien välinen siirto vielä tarkistettava.
+- Minimaalinen riippuvuuspaketti ja jakeluoikeuksien lopullinen tarkistus ovat avoimia. Paketoitu prefab ja projektien välinen siirto on testattu.
 
-## 10. Ohjeet seuraavalle tekoälylle
+## 10. Ylläpito- ja kehityskäytännöt
 
-Käytä tätä dokumenttia lähtökarttana, älä korvaa toimivaa toteutusta oletuksilla. Pyydä tarvittaessa neljä nykyistä scriptiä, ContextExporter-exportit sekä kohdeprojektin manifest/lock ja Unity-versio. Erottele scriptin oletusarvo, prefab-assetin arvo, scene override ja runtime-arvo. Käytä täsmällisiä tiedostopolkuja, erityisesti samannimisten sample-scriptien kohdalla. Tee muutokset pienissä testattavissa vaiheissa, säilytä selittävät kommentit, älä jätä kokonaisia vanhoja versioita kommentoituna. Tarkista ensin inhimilliset ja testiympäristön virheet ristiriitaisissa tuloksissa. Älä muuta jaettuja prefabeja tai projektin globaaleja asetuksia ilman lupaa. Älä väitä testaamatonta ominaisuutta testatuksi.
+Käytä tätä dokumenttia lähtökohtana, älä korvaa toimivaa toteutusta oletuksilla. Pyydä tarvittaessa neljä nykyistä scriptiä, ContextExporter-exportit sekä kohdeprojektin manifest/lock ja Unity-versio. Erottele scriptin oletusarvo, prefab-assetin arvo, scene override ja runtime-arvo. Käytä täsmällisiä tiedostopolkuja, erityisesti samannimisten sample-scriptien kohdalla. Tee muutokset pienissä testattavissa vaiheissa, säilytä selittävät kommentit, älä jätä kokonaisia vanhoja versioita kommentoituna. Tarkista ensin inhimilliset ja testiympäristön virheet ristiriitaisissa tuloksissa. Älä muuta jaettuja prefabeja tai projektin globaaleja asetuksia ilman lupaa. Älä väitä testaamatonta ominaisuutta testatuksi.
 
-## 11. Seuraava kehitysvaihe
+## 11. Paketointi ja CO-OP Chaos -integraatio
 
-HT17.10 dokumentaatio v1.0; HT17.11 prefabin oletusten tarkistus ja HeadTracking UnityPackage v1.0.0; HT18 integraatio CO-OP Chaos -projektin HeadTrackingTestSceneen (Timppa-branch), HT19 Synthwave-taustan testaus, HT20 dokumentaation päivitys toteutuneilla asennusohjeilla. CO-OP Chaosissa aiemmat MousePerspectiveController ja WebcamTester poistetaan käytöstä testissä ennen uuden moduulin käyttöönottoa. Varsinainen Settings-kehitys jatkuu tämän sivukokeilun jälkeen.
+### Yleiskäyttöinen paketti
+
+- `C:\UnityPackages\HeadTracking_Reusable_v1.0.0.unitypackage`: neljä omaa scriptiä, prefab, kaksi testisceneä ja paketointihetken dokumentit. Export Package: Include dependencies ja Include all scripts pois.
+- `C:\UnityPackages\MediaPipe_0.16.3\com.github.homuler.mediapipe`: erillinen embedded-riippuvuus, noin 388 MB. Säilytä kaikki .meta- ja lisenssitiedostot. Samples/Tutorial eivät kuulu tarvittavaan kokonaisuuteen.
+- MediaPipeControlTest: riippuvuus yksin kääntyi; HeadTracking-import 4/4 ja toiminnallinen siirrettävyystesti 10/10 (kamera, preview, kuutiot, X/Y/Z, kallistus, katkos, sammutus, Console).
+- CO-OP Chaos: paketin yhteensopivuustesti 6/6 (import, kamera, preview, perspektiivi, sammutus, Console).
+
+### Projektikohtainen integraatio (ei osa yleispakettia)
+
+Projekti CO-OP Chaos, paikallinen branch `Timppa-HeadTracking`, scene `HeadTrackingTestScene`. MainMenuScene ja yhteinen SynthwaveBackground-prefab jätetty muuttamatta. LoginCamera sisältää kolme ohjainta. Vanha WebcamTester/HeadTrackingDebugCanvas on deaktivoitu. Uusi HeadTracking-prefab on juuritasolla, aluksi deaktivoitu; HeadPerspectiveController aluksi pois ja MousePerspectiveController päällä.
+
+`Assets/HeadTrackingTesting/Scripts/MousePerspectiveController.cs`: Input Systemin Mouse.current, normalisoitu ruutukoordinaatti, paikallinen liike ja rotaatio, eksponentiaalinen pehmennys. OnEnable tallentaa lähtöasennon ja OnDisable palauttaa sen. Oletukset: liike 2/0.8, rotaatio 5/3 astetta, smoothing 5. Game-fokus tarvitaan testissä.
+
+`Assets/HeadTrackingTesting/Scripts/MenuPerspectiveController.cs`: valitsee yhden ohjaimen kerrallaan. Start kutsuu ApplyModea, Update tarkkailee Inspector-valinnan muutosta. DisableTracking sammuttaa ensin molemmat perspektiivikomponentit ja sitten HeadTracking-juuren. ApplyMode aktivoi valitun ohjaimen; Head-tilassa ensin juuren ja sitten HeadPerspectiveControllerin. OnDisable sammuttaa seurannan. Oletus MouseTracking. Inspector-viittaukset: mousePerspectiveController ja headPerspectiveController LoginCamerasta, headTrackingObject scenen HeadTracking-juuresta.
+
+Julkinen rajapinta (luokan sisäinen enum):
+
+```csharp
+public enum PerspectiveMode { Off = 0, MouseTracking = 1, HeadTracking = 2 }
+public PerspectiveMode CurrentMode { get; }
+public void SetMode(PerspectiveMode mode);
+public void SetMode(int mode);
+```
+
+SetMode(int) hylkää arvot 0–2 ulkopuolelta. Nykyinen CurrentMode kertoo valinnan, ei kameran todellista toimintatilaa. SetMode käynnistää valitun tilan uudelleen myös samalla arvolla. Managerin disable/enable ilman tilan vaihtoa ei välttämättä palauta seurantaa, koska alustus on Startissa; tarkista ennen tuotantokäyttöä. Ei vielä automaattista fallbackia tai pysyvää asetustallennusta.
+
+Testi 12/12: Mouse → Head → Off → Mouse → Head, kameran käynnistys/sammutus, ohjainten erillisyys, neutraaliasento Off-tilassa, Play-modesta poistuminen ja Console. Synthwave-efekti hyväksyttiin nykyisillä asetuksilla; uusia herkkyysprofiileja ei testattu.
+
+### Jatkokehitys
+
+Settings VIDEO / Menu Perspective: Off, Mouse Tracking, Head Tracking. Mouse oletuksena; kamera vain käyttäjän valitessa Head Trackingin. Toteutettava asetuksen tallennus ja lataus, kameran puuttuessa fallback hiiriseurantaan, tarvittaessa uudelleenkalibrointi, debug-preview pois pelaajanäkymästä sekä MainMenuScene-integraatio. Testaa myös managerin uudelleenaktivointi ja build. MediaPipe-riippuvuuden julkaiseminen sovitaan tiimin kanssa ennen Push/Publish branch -toimintoa. Dokumentaatiopäivitys ei muuta aiemmin exportattua v1.0.0-pakettia; uusi export tarvitaan, jos päivitetyt dokumentit halutaan siihen mukaan.
 
 ## 12. Dokumentin lähdeaineisto
 
-Lopulliset neljä C#-scriptiä, HeadTracking- ja Main Camera -ContextExporter-exportit, MediaPipeTesting Packages/manifest.json, packages-lock.json ja embedded MediaPipe package.json sekä kehittäjän raportoimat testitulokset ja kehityskeskustelu 30.12.2026 asti. Dokumentti kuvaa näiden perusteella nykytilaa; ei itsenäinen lähdekoodin tai buildin auditointi.
+Lopulliset neljä C#-scriptiä, HeadTracking- ja Main Camera -ContextExporter-exportit, MediaPipeTesting Packages/manifest.json, packages-lock.json ja embedded MediaPipe package.json sekä kehittäjän raportoimat testitulokset ja kehityskeskustelu 31.12.2026 asti. Dokumentti kuvaa näiden perusteella nykytilaa; ei itsenäinen lähdekoodin tai buildin auditointi.
