@@ -1013,6 +1013,27 @@ public class AudioManager : MonoBehaviour
         musicSource.volume = 1f;
     }
 
+    /// <summary>
+    /// Sets the Master mixer volume.
+    /// Controls the overall volume of all audio channels.
+    ///
+    /// The volume value is expected to be between 0 and 1.
+    /// The linear value is converted to decibels.
+    /// </summary>
+    public void SetMasterVolume(float volume)
+    {
+        // Prevent invalid volume values.
+        volume = Mathf.Clamp01(volume);
+
+        // Convert linear volume to decibels.
+        // Zero volume corresponds to -80 dB.
+        float decibels =
+            Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20f;
+
+        // Apply the volume to the Master mixer group.
+        mainAudioMixer.SetFloat("masterVolume", decibels);
+    }
+    
     // 4.2 //
     /// <summary>
     /// Sets the Music mixer volume.
