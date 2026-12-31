@@ -4180,7 +4180,7 @@ MonoBehaviour:
     - m_Text: 120 FPS
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: 140 FPS
+    - m_Text: 144 FPS
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
     - m_Text: Unlimited
@@ -5420,6 +5420,7 @@ GameObject:
   - component: {fileID: 5281674305175965728}
   - component: {fileID: 2114255499494631213}
   - component: {fileID: 6924955949401697741}
+  - component: {fileID: 2806200151839226063}
   m_Layer: 5
   m_Name: DisplayModeRow
   m_TagString: Untagged
@@ -5496,6 +5497,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &2806200151839226063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3838328007336578573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 503083bedb9f2d2438f752c9c48a3cd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisplayModeDropdownUI
+  dropdown: {fileID: 7781441525151731411}
 --- !u!1 &3917334900663869947
 GameObject:
   m_ObjectHideFlags: 0
@@ -6748,6 +6762,7 @@ GameObject:
   - component: {fileID: 3223985513817165753}
   - component: {fileID: 7694863596406599403}
   - component: {fileID: 4122469437030107780}
+  - component: {fileID: 4899452021159992454}
   m_Layer: 5
   m_Name: GraphicsQualityRow
   m_TagString: Untagged
@@ -6824,6 +6839,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &4899452021159992454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4494733236797204976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77c62be9fa3a55147a4584da80b0ca80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GraphicsQualityDropdownUI
+  dropdown: {fileID: 6117701814540353393}
 --- !u!1 &4506402452582047773
 GameObject:
   m_ObjectHideFlags: 0
@@ -8147,6 +8175,7 @@ GameObject:
   - component: {fileID: 4488938094051426799}
   - component: {fileID: 6246865043759230042}
   - component: {fileID: 1509641769659465912}
+  - component: {fileID: 9170340491629218724}
   m_Layer: 5
   m_Name: FPSLimitRow
   m_TagString: Untagged
@@ -8223,6 +8252,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &9170340491629218724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5785042335375307920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cca7416d22bd9a479f4234720c7090f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPSLimitDropdownUI
+  dropdown: {fileID: 2042489107494518663}
 --- !u!1 &5825015929243574503
 GameObject:
   m_ObjectHideFlags: 0
@@ -10026,6 +10068,7 @@ GameObject:
   - component: {fileID: 8345787868725500194}
   - component: {fileID: 203050180325741629}
   - component: {fileID: 5718362758276155553}
+  - component: {fileID: 7124221375579883242}
   m_Layer: 5
   m_Name: ResolutionRow
   m_TagString: Untagged
@@ -10102,6 +10145,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &7124221375579883242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6751793553249121929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c82b395514f6fe44ba2a5a63ab41c60d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResolutionDropdownUI
+  dropdown: {fileID: 553910784504110410}
 --- !u!1 &6768274774927830831
 GameObject:
   m_ObjectHideFlags: 0
@@ -11967,6 +12023,7 @@ GameObject:
   - component: {fileID: 2384835165453848872}
   - component: {fileID: 9146931052781272740}
   - component: {fileID: 2229084062078384896}
+  - component: {fileID: 2221431778361666558}
   m_Layer: 5
   m_Name: VSyncRow
   m_TagString: Untagged
@@ -12043,6 +12100,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &2221431778361666558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8080390820447321282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed5198e74fbcb1f44b70949a7f15b230, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VSyncToggleUI
+  toggle: {fileID: 305486600617917269}
 --- !u!1 &8117295495380122098
 GameObject:
   m_ObjectHideFlags: 0
