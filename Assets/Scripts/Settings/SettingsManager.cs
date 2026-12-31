@@ -1,12 +1,20 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
+
 /// <summary>
 /// Hallitsee pelaajan asetuksia käyttöliittymästä riippumatta.
 /// Säilyy scenevaihtojen yli.
 /// </summary>
 public class SettingsManager : MonoBehaviour
 {
+    
+
     public static SettingsManager Instance { get; private set; }
+
+    // Tapahtuma, jolla ilmoitetaan käyttöliittymälle
+    // kaikkien asetusten palauttamisesta oletusarvoihin.
+    public event System.Action OnSettingsReset;
 
     /// <summary>
     /// Määrittelee pelaajan säädettävissä olevat äänikanavat.
@@ -20,6 +28,18 @@ public class SettingsManager : MonoBehaviour
         Ambient,
         UI
     }
+
+    // PlayerPrefs-avaimet ääniasetusten pysyvään tallentamiseen.
+    private const string MasterVolumeKey = "Settings.Audio.Master";
+    private const string MusicVolumeKey = "Settings.Audio.Music";
+    private const string SFXVolumeKey = "Settings.Audio.SFX";
+    private const string AmbientVolumeKey = "Settings.Audio.Ambient";
+    private const string UIVolumeKey = "Settings.Audio.UI";
+    
+    // Viivästetyn tallennuksen hallinta.
+    private bool settingsDirty;
+    private float nextSaveTime;
+
     [Header("Audio Settings")]
     [SerializeField, Range(0, 100)] private int masterVolume = 100;
     [SerializeField, Range(0, 100)] private int musicVolume = 100;
@@ -41,8 +61,19 @@ public class SettingsManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // Ladataan tallennetut pelaaja-asetukset.
+        LoadSettings();
     }
 
+    /// <summary>
+    /// Ottaa ladatut asetukset käyttöön pelin käynnistyessä.
+    /// Tässä vaiheessa AudioManagerin Awake on jo suoritettu.
+    /// </summary>
+    private void Start()
+    {
+        ApplyAudioSettings();
+    }
 
     /// <summary>
     /// Päivittää valitun äänikanavan äänenvoimakkuuden
@@ -81,6 +112,8 @@ public class SettingsManager : MonoBehaviour
         }
 
         ApplyAudioSettings();
+
+        SaveSettings();
     }
 
     /// <summary>
@@ -126,6 +159,112 @@ public class SettingsManager : MonoBehaviour
         AudioManager.Instance.SetSFXVolume(sfxVolume / 100f);
         AudioManager.Instance.SetAmbientVolume(ambientVolume / 100f);
         AudioManager.Instance.SetUIVolume(uiVolume / 100f);
+    }
+
+    /// <summary>
+    /// Palauttaa kaikki pelaaja-asetukset oletusarvoihin,
+    /// ottaa ne käyttöön ja tallentaa ne pysyvästi.
+    /// </summary>
+    public void ResetDefaults()
+    {
+        // AUDIO
+        masterVolume = 100;
+        musicVolume = 100;
+        sfxVolume = 100;
+        ambientVolume = 100;
+        uiVolume = 100;
+
+        // VIDEO
+        // Lisätään myöhemmin.
+
+        // CONTROLS
+        // Lisätään myöhemmin.
+
+        // Otetaan oletusasetukset käyttöön.
+        ApplyAudioSettings();
+
+        // Tallennetaan asetukset välittömästi.
+        SaveSettings();
+        FlushSettings();
+
+        // Ilmoitetaan käyttöliittymälle asetusten palauttamisesta.
+        OnSettingsReset?.Invoke();
+    }
+
+    /// <summary>
+    /// Tallentaa kaikki nykyiset pelaaja-asetukset PlayerPrefsiin.
+    /// Laajennetaan myöhemmin VIDEO- ja CONTROLS-asetuksilla.
+    /// </summary>
+    public void SaveSettings()
+    {
+        PlayerPrefs.SetInt(MasterVolumeKey, masterVolume);
+        PlayerPrefs.SetInt(MusicVolumeKey, musicVolume);
+        PlayerPrefs.SetInt(SFXVolumeKey, sfxVolume);
+        PlayerPrefs.SetInt(AmbientVolumeKey, ambientVolume);
+        PlayerPrefs.SetInt(UIVolumeKey, uiVolume);
+
+        // Merkitään asetukset tallennettaviksi.
+        settingsDirty = true;
+
+        // Siirretään levylle kirjoittamista sekunnilla.
+        nextSaveTime = Time.realtimeSinceStartup + 1f;
+    }
+
+    /// <summary>
+    /// Lataa pelaajan aikaisemmin tallentamat asetukset.
+    /// Jos tallennettua arvoa ei ole, käytetään oletusarvoa.
+    /// Clamp suojaa virheellisiltä tallennusarvoilta.
+    /// </summary>
+    private void LoadSettings()
+    {
+        masterVolume = Mathf.Clamp(
+            PlayerPrefs.GetInt(MasterVolumeKey, 100), 0, 100);
+
+        musicVolume = Mathf.Clamp(
+            PlayerPrefs.GetInt(MusicVolumeKey, 100), 0, 100);
+
+        sfxVolume = Mathf.Clamp(
+            PlayerPrefs.GetInt(SFXVolumeKey, 100), 0, 100);
+
+        ambientVolume = Mathf.Clamp(
+            PlayerPrefs.GetInt(AmbientVolumeKey, 100), 0, 100);
+
+        uiVolume = Mathf.Clamp(
+            PlayerPrefs.GetInt(UIVolumeKey, 100), 0, 100);
+    }
+
+    /// <summary>
+    /// Kirjoittaa muuttuneet asetukset pysyvästi levylle.
+    /// </summary>
+    private void FlushSettings()
+    {
+        if (!settingsDirty)
+            return;
+
+        PlayerPrefs.Save();
+        settingsDirty = false;
+    }
+
+    /// <summary>
+    /// Tallentaa asetukset, kun viimeisestä muutoksesta
+    /// on kulunut riittävästi aikaa.
+    /// Toimii myös pelin ollessa pausella.
+    /// </summary>
+    private void Update()
+    {
+        if (settingsDirty &&
+            Time.realtimeSinceStartup >= nextSaveTime)
+        {
+            FlushSettings();
+        }
+    }
+
+    /// <summary>
+    /// Varmistaa tallennuksen peliä suljettaessa.
+    /// </summary>
+    private void OnApplicationQuit()
+    {
+        FlushSettings();
     }
 
     /// <summary>

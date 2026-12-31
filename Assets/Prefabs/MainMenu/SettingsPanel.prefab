@@ -1221,7 +1221,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd2af29241fe84045af38c38d74d6d70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeSliderUI
-  audioChannel: 0
+  audioChannel: 2
   slider: {fileID: 7498763737631465903}
   valueText: {fileID: 1818884337198426564}
 --- !u!1 &2167274660118969814
@@ -1400,7 +1400,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd2af29241fe84045af38c38d74d6d70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeSliderUI
-  audioChannel: 0
+  audioChannel: 4
   slider: {fileID: 8439664926969433405}
   valueText: {fileID: 6627122631767536009}
 --- !u!1 &2541407565967041573
@@ -1704,7 +1704,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Master Volume
+  m_text: Music Volume
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0606815f97ec33d4bab93797e3071092, type: 2}
   m_sharedMaterial: {fileID: 1728908316078552102, guid: 0606815f97ec33d4bab93797e3071092, type: 2}
@@ -3321,7 +3321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd2af29241fe84045af38c38d74d6d70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeSliderUI
-  audioChannel: 0
+  audioChannel: 1
   slider: {fileID: 8967238254572299892}
   valueText: {fileID: 7064835809618380778}
 --- !u!1 &6002739549386453254
@@ -3354,6 +3354,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7612107648349788328}
+  - {fileID: 8158137993483797264}
   - {fileID: 7484358769226023503}
   - {fileID: 8702691256452586614}
   - {fileID: 6636040000552467683}
@@ -3567,7 +3568,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Master Volume
+  m_text: SFX Volume
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0606815f97ec33d4bab93797e3071092, type: 2}
   m_sharedMaterial: {fileID: 1728908316078552102, guid: 0606815f97ec33d4bab93797e3071092, type: 2}
@@ -4176,7 +4177,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Master Volume
+  m_text: Ambient Volume
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0606815f97ec33d4bab93797e3071092, type: 2}
   m_sharedMaterial: {fileID: 1728908316078552102, guid: 0606815f97ec33d4bab93797e3071092, type: 2}
@@ -5015,7 +5016,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd2af29241fe84045af38c38d74d6d70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeSliderUI
-  audioChannel: 0
+  audioChannel: 3
   slider: {fileID: 8180321638270917491}
   valueText: {fileID: 7737396441654905919}
 --- !u!1001 &2386635173520412078
@@ -5267,6 +5268,144 @@ MonoBehaviour:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
   m_PrefabInstance: {fileID: 3024662051030685146}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3289223737378493773
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8830980447073881807}
+    m_Modifications:
+    - target: {fileID: 2123908677720876537, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_UseGraphicAlpha
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262525219626138624, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_text
+      value: RESET DEFAULTS
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262525219626138624, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_fontSize
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262525219626138624, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 350
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 65
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9123590254989631103, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      propertyPath: m_Name
+      value: ResetDefaultsButton
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9123590254989631103, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8618674372100012449}
+  m_SourcePrefab: {fileID: 100100000, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+--- !u!1 &5996590665589656370 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9123590254989631103, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+  m_PrefabInstance: {fileID: 3289223737378493773}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8618674372100012449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5996590665589656370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 911c9e00520b22a45baf397dae2ce86d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResetDefaultsButtonUI
+--- !u!224 &8158137993483797264 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6670443235309131357, guid: 1058e793380527645bfde3d9b7b9f034, type: 3}
+  m_PrefabInstance: {fileID: 3289223737378493773}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3833002351978761973
 PrefabInstance:

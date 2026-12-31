@@ -18,19 +18,20 @@ public class VolumeSliderUI : MonoBehaviour
     [SerializeField] private TMP_Text valueText;
 
     /// <summary>
-    /// Hakee valitun äänikanavan nykyisen asetuksen
-    /// ja rekisteröi tapahtumakuuntelijan.
+    /// Synkronoi käyttöliittymän asetusten kanssa
+    /// ja rekisteröi tarvittavat tapahtumakuuntelijat.
     /// </summary>
     private void OnEnable()
     {
         if (slider == null)
             return;
 
-        // Päivitetään liukusäädin muuttamatta itse asetusta.
         if (SettingsManager.Instance != null)
         {
-            slider.SetValueWithoutNotify(
-                SettingsManager.Instance.GetAudioVolume(audioChannel));
+            RefreshFromSettings();
+
+            SettingsManager.Instance.OnSettingsReset +=
+                RefreshFromSettings;
         }
 
         slider.onValueChanged.AddListener(OnVolumeChanged);
@@ -39,12 +40,19 @@ public class VolumeSliderUI : MonoBehaviour
     }
 
     /// <summary>
-    /// Poistaa tapahtumakuuntelijan komponentin deaktivoituessa.
+    /// Poistaa tapahtumakuuntelijat, kun käyttöliittymä
+    /// poistetaan käytöstä.
     /// </summary>
     private void OnDisable()
     {
         if (slider != null)
             slider.onValueChanged.RemoveListener(OnVolumeChanged);
+
+        if (SettingsManager.Instance != null)
+        {
+            SettingsManager.Instance.OnSettingsReset -=
+                RefreshFromSettings;
+        }
     }
 
     /// <summary>
@@ -60,6 +68,22 @@ public class VolumeSliderUI : MonoBehaviour
             SettingsManager.Instance.SetAudioVolume(
                 audioChannel, value);
         }
+    }
+
+    /// <summary>
+    /// Päivittää liukusäätimen ja prosenttitekstin
+    /// SettingsManagerissa olevan arvon mukaisiksi.
+    /// Ei laukaise OnValueChanged-tapahtumaa.
+    /// </summary>
+    private void RefreshFromSettings()
+    {
+        if (slider == null || SettingsManager.Instance == null)
+            return;
+
+        slider.SetValueWithoutNotify(
+            SettingsManager.Instance.GetAudioVolume(audioChannel));
+
+        UpdateValueText(slider.value);
     }
 
     /// <summary>
