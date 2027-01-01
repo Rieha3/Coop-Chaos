@@ -43,6 +43,9 @@ public class SettingsManager : MonoBehaviour
     private const string FPSLimitKey = "Settings.Video.FPSLimit";
     private const string VSyncKey = "Settings.Video.VSync";
     private const string GraphicsQualityKey = "Settings.Video.GraphicsQuality";
+    private const string MenuPerspectiveKey =
+    "Settings.Video.MenuPerspective";
+
     // Pelaajan valitsema valikon perspektiivin seurantatapa.
     // 0 = Off
     // 1 = Mouse Tracking
@@ -409,8 +412,8 @@ public class SettingsManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Asettaa pelaajan valitseman valikon
-    /// perspektiivin seurantatavan.
+    /// Asettaa valikon perspektiivin seurantatavan,
+    /// tallentaa asetuksen ja ilmoittaa muutoksesta.
     /// </summary>
     public void SetMenuPerspective(
         MenuPerspectiveController.PerspectiveMode mode)
@@ -426,7 +429,10 @@ public class SettingsManager : MonoBehaviour
 
         menuPerspective = mode;
 
-        // Ilmoitetaan muutoksesta tapahtuman kuuntelijoille.
+        // Tallennetaan muuttunut asetus.
+        SaveSettings();
+
+        // Ilmoitetaan muutoksesta kuuntelijoille.
         OnMenuPerspectiveChanged?.Invoke(menuPerspective);
     }
 
@@ -460,7 +466,11 @@ public class SettingsManager : MonoBehaviour
         vSyncEnabled = true;
         graphicsQuality = defaultGraphicsQuality;
 
-        // Menu Perspective lisätään myöhemmin.
+        // Palautetaan valikon perspektiivin oletusasetus.
+        // Sammuttaa samalla mahdollisesti aktiivisen Head Trackingin.
+        SetMenuPerspective(
+            MenuPerspectiveController.PerspectiveMode.MouseTracking);
+            
         // CONTROLS-asetukset lisätään myöhemmin.
 
         // Otetaan palautetut asetukset käyttöön.
@@ -495,6 +505,11 @@ public class SettingsManager : MonoBehaviour
         PlayerPrefs.SetInt(FPSLimitKey, fpsLimit);
         PlayerPrefs.SetInt(VSyncKey, vSyncEnabled ? 1 : 0);
         PlayerPrefs.SetInt(GraphicsQualityKey, graphicsQuality);
+
+        // Tallennetaan valikon perspektiivin seurantatapa.
+        PlayerPrefs.SetInt(
+            MenuPerspectiveKey,
+            (int)menuPerspective);
 
         // Merkitään asetukset tallennettaviksi.
         settingsDirty = true;
@@ -576,6 +591,26 @@ public class SettingsManager : MonoBehaviour
             graphicsQuality >= QualitySettings.names.Length)
         {
             graphicsQuality = QualitySettings.GetQualityLevel();
+        }
+
+        // Ladataan tallennettu perspektiiviasetus.
+        // Oletusarvona käytetään Mouse Trackingia.
+        int savedPerspective = PlayerPrefs.GetInt(
+            MenuPerspectiveKey,
+            (int)MenuPerspectiveController.PerspectiveMode.MouseTracking);
+
+        // Tarkistetaan tallennetun arvon kelvollisuus.
+        if (System.Enum.IsDefined(
+            typeof(MenuPerspectiveController.PerspectiveMode),
+            savedPerspective))
+        {
+            menuPerspective =
+                (MenuPerspectiveController.PerspectiveMode)savedPerspective;
+        }
+        else
+        {
+            menuPerspective =
+                MenuPerspectiveController.PerspectiveMode.MouseTracking;
         }
 
     }
