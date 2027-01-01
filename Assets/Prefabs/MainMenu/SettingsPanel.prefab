@@ -2144,6 +2144,7 @@ GameObject:
   - component: {fileID: 8420404869231604916}
   - component: {fileID: 7628317329762341139}
   - component: {fileID: 5497201218185365256}
+  - component: {fileID: 5505078608157685888}
   m_Layer: 5
   m_Name: MenuPerspectiveRow
   m_TagString: Untagged
@@ -2220,6 +2221,19 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &5505078608157685888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368963567434336473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd0ce2a681826864f9e509d9f468eb88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuPerspectiveDropdownUI
+  dropdown: {fileID: 3754108420030430904}
 --- !u!1 &1388047810611673294
 GameObject:
   m_ObjectHideFlags: 0

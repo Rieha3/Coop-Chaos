@@ -43,6 +43,18 @@ public class SettingsManager : MonoBehaviour
     private const string FPSLimitKey = "Settings.Video.FPSLimit";
     private const string VSyncKey = "Settings.Video.VSync";
     private const string GraphicsQualityKey = "Settings.Video.GraphicsQuality";
+    // Pelaajan valitsema valikon perspektiivin seurantatapa.
+    // 0 = Off
+    // 1 = Mouse Tracking
+    // 2 = Head Tracking
+    [SerializeField]
+    private MenuPerspectiveController.PerspectiveMode menuPerspective =
+        MenuPerspectiveController.PerspectiveMode.MouseTracking;
+
+    // Ilmoittaa seurantajärjestelmälle ja käyttöliittymälle
+    // perspektiiviasetuksen muuttumisesta.
+    public event System.Action<MenuPerspectiveController.PerspectiveMode>
+        OnMenuPerspectiveChanged;
 
     // Viivästetyn tallennuksen hallinta.
     private bool settingsDirty;
@@ -394,6 +406,36 @@ public class SettingsManager : MonoBehaviour
         // Grafiikkatason vaihtaminen voi muuttaa VSynciä.
         // Palautetaan siksi pelaajan omat asetukset.
         ApplyVSync();
+    }
+
+    /// <summary>
+    /// Asettaa pelaajan valitseman valikon
+    /// perspektiivin seurantatavan.
+    /// </summary>
+    public void SetMenuPerspective(
+        MenuPerspectiveController.PerspectiveMode mode)
+    {
+        // Hyväksytään vain tuetut seurantatilat.
+        if (!System.Enum.IsDefined(
+            typeof(MenuPerspectiveController.PerspectiveMode), mode))
+            return;
+
+        // Vältetään tarpeettomat uudelleenaktivoinnit.
+        if (menuPerspective == mode)
+            return;
+
+        menuPerspective = mode;
+
+        // Ilmoitetaan muutoksesta tapahtuman kuuntelijoille.
+        OnMenuPerspectiveChanged?.Invoke(menuPerspective);
+    }
+
+    /// <summary>
+    /// Palauttaa pelaajan nykyisen perspektiiviasetuksen.
+    /// </summary>
+    public MenuPerspectiveController.PerspectiveMode GetMenuPerspective()
+    {
+        return menuPerspective;
     }
 
     /// <summary>

@@ -31,13 +31,46 @@ public class MenuPerspectiveController : MonoBehaviour
     private GameObject headTrackingObject;
 
     private PerspectiveMode appliedMode;
+    // Head Trackingin käynnistymisestä vastaava komponentti.
+    private HeadTrackingRunner headTrackingRunner;
+
+    // Välittää käynnistysvirheen tulevalle ilmoitusikkunalle.
+    public event System.Action<HeadTrackingRunner.StartupFailure>
+        OnHeadTrackingFailed;
 
     // Nykyinen seurantatapa muiden scriptien käyttöön.
     public PerspectiveMode CurrentMode => perspectiveMode;
 
-    // Otetaan valittu seurantatapa käyttöön käynnistyksessä.
-    private void Start()
+    /// <summary>
+    /// Ottaa käyttöön SettingsManagerin määrittelemän
+    /// seurantatavan ja kuuntelee asetuksen muutoksia.
+    /// Toimii myös itsenäisessä HeadTracking-testiscenessä.
+    /// </summary>
+    private void OnEnable()
     {
+        // Etsitään Runner myös silloin, kun HeadTracking
+        // on vielä deaktivoituna.
+        if (headTrackingObject != null)
+        {
+            headTrackingRunner =
+                headTrackingObject.GetComponentInChildren<HeadTrackingRunner>(true);
+
+            if (headTrackingRunner != null)
+            {
+                headTrackingRunner.OnStartupFailed +=
+                    HandleHeadTrackingFailure;
+            }
+        }
+
+        // Kytkeydytään SettingsManageriin.
+        if (SettingsManager.Instance != null)
+        {
+            SettingsManager.Instance.OnMenuPerspectiveChanged += SetMode;
+
+            perspectiveMode =
+                SettingsManager.Instance.GetMenuPerspective();
+        }
+
         ApplyMode();
     }
 
@@ -51,11 +84,19 @@ public class MenuPerspectiveController : MonoBehaviour
         }
     }
 
-    // Julkinen metodi tulevaa Settings-valikkoa varten.
+    /// <summary>
+    /// Vaihtaa seurantatapaa vain tarvittaessa.
+    /// Estää esimerkiksi webkameran turhan
+    /// sammuttamisen ja uudelleenkäynnistämisen.
+    /// </summary>
     public void SetMode(PerspectiveMode mode)
     {
         perspectiveMode = mode;
-        ApplyMode();
+
+        if (appliedMode != mode && isActiveAndEnabled)
+        {
+            ApplyMode();
+        }
     }
 
     // Käytettävissä esimerkiksi Settings-valikon dropdownista.
@@ -115,10 +156,52 @@ public class MenuPerspectiveController : MonoBehaviour
         appliedMode = perspectiveMode;
     }
 
-    // Sammutetaan seuranta myös tämän komponentin
-    // poistuessa käytöstä.
+    /// <summary>
+    /// Palauttaa Mouse Trackingin käyttöön,
+    /// jos Head Trackingin käynnistäminen epäonnistuu.
+    /// </summary>
+    private void HandleHeadTrackingFailure(
+        HeadTrackingRunner.StartupFailure failure)
+    {
+        // Reagoidaan vain aktiivisen Head Trackingin virheisiin.
+        if (perspectiveMode != PerspectiveMode.HeadTracking)
+            return;
+
+        // Päivitetään SettingsManager ja sitä kautta
+        // myös Menu Perspective -dropdown.
+        if (SettingsManager.Instance != null)
+        {
+            SettingsManager.Instance.SetMenuPerspective(
+                PerspectiveMode.MouseTracking);
+        }
+
+        // Varmistetaan palautuminen myös ilman SettingsManageria
+        // tai jos sen arvo oli jo Mouse Tracking.
+        SetMode(PerspectiveMode.MouseTracking);
+
+        // Välitetään virheen syy ilmoitusikkunalle.
+        OnHeadTrackingFailed?.Invoke(failure);
+    }
+
+    /// <summary>
+    /// Lopettaa asetustapahtuman kuuntelemisen
+    /// ja sammuttaa seurantajärjestelmät.
+    /// </summary>
     private void OnDisable()
     {
+        // Poistetaan Head Trackingin virhetapahtuman kuuntelija.
+        if (headTrackingRunner != null)
+        {
+            headTrackingRunner.OnStartupFailed -=
+                HandleHeadTrackingFailure;
+        }
+
+        // Poistetaan SettingsManagerin tapahtumakuuntelija.
+        if (SettingsManager.Instance != null)
+        {
+            SettingsManager.Instance.OnMenuPerspectiveChanged -= SetMode;
+        }
+
         DisableTracking();
     }
 }

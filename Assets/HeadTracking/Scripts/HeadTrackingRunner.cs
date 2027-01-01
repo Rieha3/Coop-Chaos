@@ -39,6 +39,26 @@ public class HeadTrackingRunner : MonoBehaviour
     // komponenteille käynnistämättä toista webkameraa.
     public WebCamTexture WebcamTexture => webcamTexture;
 
+    /// <summary>
+    /// Head Trackingin käynnistymisen mahdolliset virhesyyt.
+    /// </summary>
+    public enum StartupFailure
+    {
+        NoWebcamFound,
+        InvalidCameraIndex,
+        WebcamTimeout,
+        InitializationFailed
+    }
+
+    /// <summary>
+    /// Ilmoittaa muille järjestelmille Head Trackingin
+    /// käynnistymisen epäonnistumisesta.
+    /// </summary>
+    public event Action<StartupFailure> OnStartupFailed;
+
+    // Odottaa virhetapahtuman turvallista välittämistä.
+    private StartupFailure? pendingStartupFailure;
+
     [Header("Runtime Status")]
 
     // Ilmaisee, onko tunnistusmoottori alustettu.
@@ -81,6 +101,18 @@ public class HeadTrackingRunner : MonoBehaviour
     /// </summary>
     private void Update()
     {
+        // Välitetään käynnistysvirhe turvallisesti Update-metodissa.
+        // Vastaanottaja voi tällöin sammuttaa koko HeadTracking-objektin
+        // keskeyttämättä sen käynnissä olevaa alustusta.
+        if (pendingStartupFailure.HasValue)
+        {
+            StartupFailure failure = pendingStartupFailure.Value;
+            pendingStartupFailure = null;
+
+            OnStartupFailed?.Invoke(failure);
+            return;
+        }
+
         // Varmistetaan kaikkien tarvittavien osien toiminta.
         if (!isInitialized ||
             !isWebcamRunning ||
@@ -212,13 +244,19 @@ public class HeadTrackingRunner : MonoBehaviour
 
     private void OnEnable()
     {
+        // Poistetaan mahdollinen edellisen käynnistyskerran virhe.
+        pendingStartupFailure = null;
+
         InitializeFaceLandmarker();
 
-        // Käynnistetään kamera vain, jos MediaPipe
-        // on alustettu onnistuneesti.
+        // Käynnistetään kamera vain onnistuneen alustuksen jälkeen.
         if (isInitialized)
         {
             StartCoroutine(StartWebcam());
+        }
+        else
+        {
+            pendingStartupFailure = StartupFailure.InitializationFailed;
         }
     }
 
@@ -310,6 +348,9 @@ public class HeadTrackingRunner : MonoBehaviour
     /// </summary>
     private void OnDisable()
     {
+        // Ei välitetä vanhoja virheitä seuraavalla käynnistyskerralla.
+        pendingStartupFailure = null;
+        
         // Pysäytetään käynnissä olevat coroutinet.
         StopAllCoroutines();
 
@@ -356,6 +397,9 @@ public class HeadTrackingRunner : MonoBehaviour
         if (devices.Length == 0)
         {
             Debug.LogWarning("Head Tracking: No webcam found.");
+
+            pendingStartupFailure = StartupFailure.NoWebcamFound;
+
             yield break;
         }
 
@@ -369,6 +413,9 @@ public class HeadTrackingRunner : MonoBehaviour
         if (cameraIndex < 0 || cameraIndex >= devices.Length)
         {
             Debug.LogWarning("Head Tracking: Invalid camera index.");
+
+            pendingStartupFailure = StartupFailure.InvalidCameraIndex;
+
             yield break;
         }
 
@@ -394,6 +441,9 @@ public class HeadTrackingRunner : MonoBehaviour
             {
                 Debug.LogWarning("Head Tracking: Webcam timeout.");
                 StopWebcam();
+
+                pendingStartupFailure = StartupFailure.WebcamTimeout;
+
                 yield break;
             }
 
